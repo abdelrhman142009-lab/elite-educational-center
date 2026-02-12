@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title data-translate="support.adminTitle">Support Center - Elite Educational Center</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <header>
+        <div class="navbar">
+            <div style="display: flex; align-items: center; gap: 1rem;">
+                <img src="img/logo.png" alt="Elite Educational Center Logo" class="site-logo">
+                <div class="logo">Elite <span>Educational Center</span></div>
+            </div>
+            <nav>
+                <a href="admin-dashboard.html" data-translate="adminDash.dashboard">Dashboard</a>
+                <a href="admin-approvals.html" data-translate="adminDash.approvals">Approvals</a>
+                <a href="live-classes.html" data-translate="nav.liveClasses">Live Classes</a>
+                <a href="admin-support.html" data-translate="adminDash.support">Support</a>
+                <a href="settings.html" data-translate="nav.settings">Settings</a>
+            </nav>
+            <div class="navbar-controls">
+                <button id="languageToggle" class="language-toggle">ع</button>
+                <button id="themeToggleNav" class="theme-toggle-btn">
+                    <span id="themeIcon">🌙</span>
+                </button>
+                <div class="user-menu">
+                    <span class="user-name" id="userName">Admin</span>
+                    <button class="btn-logout" onclick="auth.logout()" data-translate="nav.logout">Logout</button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Alert Container -->
+    <div id="alertContainer"></div>
+
+    <!-- Main Content -->
+    <main class="content">
+        <div class="container">
+            <h1 data-translate="support.centerTitle">Support Center</h1>
+            <p class="text-muted" style="margin-bottom: 2rem;" data-translate="support.centerSubtitle">Manage all support tickets and help users</p>
+
+            <!-- Statistics Cards -->
+            <div class="dashboard-grid" id="supportStats" style="margin-bottom: 2rem;">
+                <!-- Stats will be loaded here -->
+            </div>
+
+            <!-- Filters -->
+            <div class="card" style="margin-bottom: 2rem;">
+                <div class="card-body">
+                    <div style="display: flex; gap: 1rem; flex-wrap: wrap; align-items: center;">
+                        <div style="flex: 1; min-width: 200px;">
+                            <input type="text" id="searchTickets" data-translate-placeholder="support.searchPlaceholder" placeholder="Search tickets..." style="width: 100%;">
+                        </div>
+                        <select id="filterStatus" onchange="filterTickets()">
+                            <option value="all" data-translate="support.allStatuses">All Statuses</option>
+                            <option value="new" data-translate="support.new">New</option>
+                            <option value="open" data-translate="support.open">Open</option>
+                            <option value="in_progress" data-translate="support.inProgress">In Progress</option>
+                            <option value="waiting_response" data-translate="support.waitingResponse">Waiting Response</option>
+                            <option value="resolved" data-translate="support.resolved">Resolved</option>
+                            <option value="closed" data-translate="support.closed">Closed</option>
+                            <option value="escalated" data-translate="support.escalated">Escalated</option>
+                        </select>
+                        <select id="filterCategory" onchange="filterTickets()">
+                            <option value="all" data-translate="support.allCategories">All Categories</option>
+                            <option value="technical" data-translate="support.technical">Technical</option>
+                            <option value="subscription" data-translate="support.subscription">Subscription</option>
+                            <option value="payment" data-translate="support.payment">Payment</option>
+                            <option value="content" data-translate="support.content">Content</option>
+                            <option value="account" data-translate="support.account">Account</option>
+                            <option value="complaint" data-translate="support.complaint">Complaint</option>
+                            <option value="suggestion" data-translate="support.suggestion">Suggestion</option>
+                            <option value="other" data-translate="support.other">Other</option>
+                        </select>
+                        <button class="btn btn-secondary btn-sm" onclick="resetFilters()" data-translate="support.resetFilters">Reset</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Tickets List -->
+            <div id="ticketsList">
+                <p class="text-muted" data-translate="common.loading">Loading tickets...</p>
+            </div>
+        </div>
+    </main>
+
+    <!-- Ticket Details Modal -->
+    <div id="ticketModal" class="modal">
+        <div class="modal-content" style="max-width: 800px;">
+            <div class="modal-header">
+                <h2 id="modalTicketId">Ticket Details</h2>
+                <span class="close" onclick="closeTicketModal()">&times;</span>
+            </div>
+            <div class="modal-body" id="ticketDetails">
+                <!-- Ticket details will be loaded here -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-links">
+                <a href="privacy-policy.html" data-translate="footer.privacyPolicy">Privacy Policy</a>
+                <a href="terms.html" data-translate="footer.terms">Terms & Conditions</a>
+                <a href="contact.html" data-translate="nav.contact">Contact</a>
+            </div>
+            <div class="footer-copyright">
+                <p data-translate="footer.copyright">&copy; 2024 Elite Educational Center. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/auth.js"></script>
+    <script src="js/rbac.js"></script>
+    <script src="js/route-protection.js"></script>
+    <script src="js/main.js"></script>
+    <script src="js/education-structure.js"></script>
+    <script src="js/language.js"></script>
+    <script src="js/theme.js"></script>
+    <script src="js/mobile-notice.js"></script>
+    <script src="js/support-system.js"></script>
+    <script src="js/admin-support.js"></script>
+    <script>
+        window.addEventListener('DOMContentLoaded', function() {
+            const themeToggleNav = document.getElementById('themeToggleNav');
+            if (themeToggleNav) {
+                themeToggleNav.addEventListener('click', function() {
+                    const newTheme = ThemeManager.toggleTheme();
+                    updateThemeButton(newTheme);
+                });
+                updateThemeButton(ThemeManager.getTheme());
+            }
+        });
+        
+        function updateThemeButton(theme) {
+            const icon = document.getElementById('themeIcon');
+            if (icon) {
+                icon.textContent = theme === 'dark' ? '☀️' : '🌙';
+            }
+        }
+
+        // Protect page - admin only
+        protectPage(['admin', 'super_admin']);
+        updateHeaderUser();
+    </script>
+</body>
+</html>

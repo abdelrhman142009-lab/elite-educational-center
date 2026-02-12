@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact Us - Elite Educational Center</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <header>
+        <div class="navbar">
+            <div style="display: flex; align-items: center; gap: 1rem;">
+                <img src="img/logo.png" alt="Elite Educational Center Logo" class="site-logo">
+                <div class="logo">Elite <span>Educational Center</span></div>
+            </div>
+            <nav>
+                <a href="index.html" data-translate="nav.home">Home</a>
+                <a href="index.html#features" data-translate="nav.features">Features</a>
+                <a href="contact.html" data-translate="nav.contact">Contact</a>
+            </nav>
+            <div class="navbar-controls">
+                <a href="login.html" class="btn btn-primary btn-sm" data-translate="nav.login">Login</a>
+                <button id="languageToggle" class="language-toggle">ع</button>
+                <button id="themeToggleNav" class="theme-toggle-btn">
+                    <span id="themeIcon">🌙</span>
+                </button>
+            </div>
+        </div>
+    </header>
+    </header>
+
+    <!-- Alert Container -->
+    <div id="alertContainer"></div>
+
+    <!-- Main Content -->
+    <main class="content">
+        <div class="container" style="max-width: 900px;">
+            <!-- Page Header -->
+            <div style="text-align: center; margin-bottom: 3rem;">
+                <h1 data-translate="nav.contact">Contact Us</h1>
+                <p class="text-muted">We're here to help! Send us a message and we'll respond as soon as possible.</p>
+            </div>
+
+            <div class="row" style="grid-template-columns: 1fr;">
+                <!-- Contact Form -->
+                <div class="card">
+                    <div class="card-header">
+                        <h2 data-translate="support.contactUs">Send us a Message</h2>
+                    </div>
+                    <div class="card-body">
+                        <form id="contactForm">
+                            <div class="form-group">
+                                <label for="fullName"><span data-translate="form.name">Full Name</span> <span style="color: var(--danger-color);">*</span></label>
+                                <input type="text" id="fullName" name="fullName" required placeholder="Enter your full name">
+                            </div>
+
+                            <div class="form-group">
+                                <label for="email"><span data-translate="form.email">Email Address</span> <span style="color: var(--danger-color);">*</span></label>
+                                <input type="email" id="email" name="email" required placeholder="your@email.com">
+                            </div>
+
+                            <div class="form-group">
+                                <label for="phone"><span data-translate="form.phone">Phone Number</span> (<span data-translate="form.optional">Optional</span>)</label>
+                                <input type="tel" id="phone" name="phone" placeholder="+20 123 456 7890">
+                            </div>
+
+                            <div class="form-group">
+                                <label for="subject"><span data-translate="form.subject">Subject</span> <span style="color: var(--danger-color);">*</span></label>
+                                <select id="subject" name="subject" required>
+                                    <option value="" data-translate="form.selectSubject">Select a subject</option>
+                                    <option value="technical" data-translate="form.technicalIssue">Technical Issue</option>
+                                    <option value="subscription" data-translate="form.subscriptionQuestion">Subscription Question</option>
+                                    <option value="complaint" data-translate="form.complaint">Complaint</option>
+                                    <option value="general" data-translate="form.generalInquiry">General Inquiry</option>
+                                    <option value="other" data-translate="form.other">Other</option>
+                                </select>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="message"><span data-translate="form.message">Message</span> <span style="color: var(--danger-color);">*</span></label>
+                                <textarea id="message" name="message" required data-translate-placeholder="form.messagePlaceholder" placeholder="Tell us how we can help you..." rows="6"></textarea>
+                            </div>
+
+                            <button type="submit" class="btn btn-primary btn-block">
+                                📧 <span data-translate="support.contactUs">Send Message</span>
+                            </button>
+                        </form>
+                    </div>
+                </div>
+
+                <!-- Contact Information -->
+                <div class="card" style="margin-top: 2rem;">
+                    <div class="card-header">
+                        <h3 data-translate="form.otherWaysToReach">Other Ways to Reach Us</h3>
+                    </div>
+                    <div class="card-body">
+                        <div style="display: grid; gap: 1.5rem;">
+                            <div style="display: flex; align-items: start; gap: 1rem;">
+                                <div style="font-size: 1.5rem;">📧</div>
+                                <div>
+                                    <strong data-translate="form.email">Email</strong>
+                                    <p class="text-muted" style="margin: 0;">support@elitecenter.com</p>
+                                </div>
+                            </div>
+                            <div style="display: flex; align-items: start; gap: 1rem;">
+                                <div style="font-size: 1.5rem;">📞</div>
+                                <div>
+                                    <strong data-translate="form.phone">Phone</strong>
+                                    <p class="text-muted" style="margin: 0;">+20 123 456 7890</p>
+                                </div>
+                            </div>
+                            <div style="display: flex; align-items: start; gap: 1rem;">
+                                <div style="font-size: 1.5rem;">📍</div>
+                                <div>
+                                    <strong data-translate="form.address">Address</strong>
+                                    <p class="text-muted" style="margin: 0;">Cairo, Egypt</p>
+                                </div>
+                            </div>
+                            <div style="display: flex; align-items: start; gap: 1rem;">
+                                <div style="font-size: 1.5rem;">⏰</div>
+                                <div>
+                                    <strong data-translate="form.workingHours">Working Hours</strong>
+                                    <p class="text-muted" style="margin: 0;" data-translate="form.workingHoursText">Saturday - Thursday: 9:00 AM - 6:00 PM</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-links">
+                <a href="privacy-policy.html" data-translate="footer.privacyPolicy">Privacy Policy</a>
+                <a href="terms.html" data-translate="footer.terms">Terms & Conditions</a>
+                <a href="refund-policy.html" data-translate="footer.refundPolicy">Refund Policy</a>
+                <a href="contact.html" data-translate="nav.contact">Contact Us</a>
+            </div>
+            <div class="footer-copyright">
+                <p data-translate="footer.copyright">&copy; 2024 Elite Educational Center. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/auth.js"></script>
+    <script src="js/main.js"></script>
+    <script src="js/education-structure.js"></script>
+    <script src="js/language.js"></script>
+    <script src="js/theme.js"></script>
+    <script src="js/mobile-notice.js"></script>
+    <script src="js/support.js"></script>
+    <script>
+        window.addEventListener('DOMContentLoaded', function() {
+            const themeToggleNav = document.getElementById('themeToggleNav');
+            if (themeToggleNav) {
+                themeToggleNav.addEventListener('click', function() {
+                    const newTheme = ThemeManager.toggleTheme();
+                    updateThemeButton(newTheme);
+                });
+                updateThemeButton(ThemeManager.getTheme());
+            }
+        });
+        
+        function updateThemeButton(theme) {
+            const icon = document.getElementById('themeIcon');
+            const text = document.getElementById('themeText');
+            if (theme === 'dark') {
+                icon.textContent = '☀️';
+                text.textContent = 'Light';
+            } else {
+                icon.textContent = '🌙';
+                text.textContent = 'Dark';
+            }
+        }
+
+        // Update UI based on login status
+        window.addEventListener('DOMContentLoaded', function() {
+            const authLinks = document.getElementById('authLinks');
+            
+            if (auth.isLoggedIn()) {
+                const user = auth.getCurrentUser();
+                authLinks.innerHTML = `<a href="dashboard.html" class="btn btn-primary btn-sm" data-translate="nav.dashboard">Dashboard</a>`;
+                
+                // Pre-fill form if logged in
+                document.getElementById('fullName').value = user.name;
+                document.getElementById('email').value = user.email;
+                if (user.phone) {
+                    document.getElementById('phone').value = user.phone;
+                }
+            }
+        });
+
+        // Handle form submission
+        document.getElementById('contactForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const formData = {
+                fullName: document.getElementById('fullName').value.trim(),
+                email: document.getElementById('email').value.trim(),
+                phone: document.getElementById('phone').value.trim(),
+                subject: document.getElementById('subject').value,
+                message: document.getElementById('message').value.trim()
+            };
+
+            // Validate
+            if (!formData.fullName || !formData.email || !formData.subject || !formData.message) {
+                showAlert('Please fill in all required fields', 'danger');
+                return;
+            }
+
+            // Email validation
+            const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            if (!emailRegex.test(formData.email)) {
+                showAlert('Please enter a valid email address', 'danger');
+                return;
+            }
+
+            showLoading('Sending your message...');
+
+            // Simulate sending delay
+            setTimeout(() => {
+                const result = SupportSystem.createTicket(formData);
+                
+                hideLoading();
+
+                if (result.success) {
+                    showAlert(`Message sent successfully! Your ticket ID is: ${result.ticketId}`, 'success');
+                    document.getElementById('contactForm').reset();
+                    
+                    // Redirect to tickets page if logged in
+                    if (auth.isLoggedIn()) {
+                        setTimeout(() => {
+                            window.location.href = 'support-tickets.html';
+                        }, 2000);
+                    }
+                } else {
+                    showAlert(result.message || 'Failed to send message. Please try again.', 'danger');
+                }
+            }, 1000);
+        });
+    </script>
+</body>
+</html>

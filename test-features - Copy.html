@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Test Features - Elite Educational Center</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div class="container" style="padding: 2rem;">
+        <h1>Feature Testing Page</h1>
+        
+        <div class="card" style="margin: 2rem 0;">
+            <h2>1. Mobile Orientation Notice</h2>
+            <p>✅ Should show on mobile portrait mode</p>
+            <p>Current screen: <span id="screenSize"></span></p>
+            <p>Orientation: <span id="orientation"></span></p>
+        </div>
+
+        <div class="card" style="margin: 2rem 0;">
+            <h2>2. Pending Banner</h2>
+            <p>✅ Should show for pending users</p>
+            <button class="btn btn-primary" onclick="testPendingBanner()">Test Pending Banner</button>
+        </div>
+
+        <div class="card" style="margin: 2rem 0;">
+            <h2>3. Grade Subscription</h2>
+            <p>✅ Grade-based subscription system</p>
+            <button class="btn btn-primary" onclick="testSubscription()">Test Subscription</button>
+            <div id="subscriptionTest" style="margin-top: 1rem;"></div>
+        </div>
+
+        <div class="card" style="margin: 2rem 0;">
+            <h2>4. Locked Content Overlay</h2>
+            <div id="lockedContent" style="position: relative; min-height: 200px; background: #f0f0f0; padding: 2rem; border-radius: 8px;">
+                <p>This is locked content</p>
+                <p>You should see a lock overlay</p>
+            </div>
+            <button class="btn btn-primary" onclick="showLockOverlay()" style="margin-top: 1rem;">Show Lock Overlay</button>
+        </div>
+
+        <div class="card" style="margin: 2rem 0;">
+            <h2>5. Subscription Status Indicator</h2>
+            <div id="statusTest"></div>
+            <button class="btn btn-primary" onclick="testStatusIndicators()">Test Status Indicators</button>
+        </div>
+
+        <div class="card" style="margin: 2rem 0;">
+            <h2>6. Responsive Design</h2>
+            <p>Resize your browser window to test responsive breakpoints:</p>
+            <ul>
+                <li>Desktop: > 768px</li>
+                <li>Tablet: 481px - 768px</li>
+                <li>Mobile: < 480px</li>
+            </ul>
+        </div>
+
+        <div class="card" style="margin: 2rem 0;">
+            <h2>7. Theme Toggle</h2>
+            <button class="btn btn-primary" onclick="toggleTheme()">Toggle Theme</button>
+            <p>Current theme: <span id="currentTheme"></span></p>
+        </div>
+
+        <div class="card" style="margin: 2rem 0;">
+            <h2>8. Language Toggle</h2>
+            <button class="btn btn-primary" onclick="toggleLanguage()">Toggle Language</button>
+            <p>Current language: <span id="currentLang"></span></p>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="js/auth.js"></script>
+    <script src="js/main.js"></script>
+    <script src="js/language.js"></script>
+    <script src="js/theme.js"></script>
+    <script src="js/grade-subscription.js"></script>
+    <script src="js/mobile-notice.js"></script>
+    <script src="js/pending-banner.js"></script>
+
+    <script>
+        // Update screen info
+        function updateScreenInfo() {
+            document.getElementById('screenSize').textContent = `${window.innerWidth}px × ${window.innerHeight}px`;
+            document.getElementById('orientation').textContent = window.innerWidth > window.innerHeight ? 'Landscape' : 'Portrait';
+        }
+
+        // Test pending banner
+        function testPendingBanner() {
+            // Create mock pending user
+            const mockUser = {
+                id: 999,
+                name: 'Test User',
+                email: 'test@test.com',
+                role: 'teacher',
+                status: 'pending'
+            };
+            localStorage.setItem('currentUser', JSON.stringify(mockUser));
+            
+            // Reload to show banner
+            alert('Reloading page to show pending banner...');
+            window.location.reload();
+        }
+
+        // Test subscription
+        function testSubscription() {
+            const container = document.getElementById('subscriptionTest');
+            
+            if (typeof subscribeToGrade === 'function') {
+                container.innerHTML = '<p style="color: green;">✅ Grade subscription function is available!</p>';
+                
+                // Show subscription status
+                container.innerHTML += `
+                    <div class="subscription-status active" style="margin-top: 1rem;">
+                        <span class="icon">✓</span> Active Subscription
+                    </div>
+                    <div class="subscription-status expired" style="margin-top: 1rem;">
+                        <span class="icon">⚠️</span> Subscription Expired
+                    </div>
+                    <div class="subscription-status none" style="margin-top: 1rem;">
+                        <span class="icon">🔒</span> No Active Subscription
+                    </div>
+                `;
+            } else {
+                container.innerHTML = '<p style="color: red;">❌ Grade subscription function not found!</p>';
+            }
+        }
+
+        // Show lock overlay
+        function showLockOverlay() {
+            const content = document.getElementById('lockedContent');
+            content.innerHTML = `
+                <p>This is locked content</p>
+                <div class="locked-overlay">
+                    <div class="lock-icon">🔒</div>
+                    <div class="lock-message">Subscribe to your grade to access this content</div>
+                    <button class="btn btn-primary">Subscribe Now</button>
+                </div>
+            `;
+        }
+
+        // Test status indicators
+        function testStatusIndicators() {
+            const container = document.getElementById('statusTest');
+            container.innerHTML = `
+                <div class="subscription-status active" style="margin: 1rem 0;">
+                    <span class="icon">✓</span> Active Subscription • Expires in 15 days
+                </div>
+                <div class="subscription-status expired" style="margin: 1rem 0;">
+                    <span class="icon">⚠️</span> Subscription Expired
+                </div>
+                <div class="subscription-status none" style="margin: 1rem 0;">
+                    <span class="icon">🔒</span> No Active Subscription
+                </div>
+            `;
+        }
+
+        // Toggle theme
+        function toggleTheme() {
+            if (typeof ThemeManager !== 'undefined') {
+                ThemeManager.toggleTheme();
+                document.getElementById('currentTheme').textContent = ThemeManager.getTheme();
+            } else {
+                alert('ThemeManager not found!');
+            }
+        }
+
+        // Toggle language
+        function toggleLanguage() {
+            if (typeof LanguageManager !== 'undefined') {
+                LanguageManager.toggleLanguage();
+                document.getElementById('currentLang').textContent = LanguageManager.getCurrentLanguage();
+            } else {
+                alert('LanguageManager not found!');
+            }
+        }
+
+        // Initialize
+        window.addEventListener('DOMContentLoaded', function() {
+            updateScreenInfo();
+            
+            // Update theme display
+            if (typeof ThemeManager !== 'undefined') {
+                document.getElementById('currentTheme').textContent = ThemeManager.getTheme();
+            }
+            
+            // Update language display
+            if (typeof LanguageManager !== 'undefined') {
+                document.getElementById('currentLang').textContent = LanguageManager.getCurrentLanguage();
+            }
+        });
+
+        // Update on resize
+        window.addEventListener('resize', updateScreenInfo);
+
+        // Check if scripts loaded
+        console.log('Scripts loaded:');
+        console.log('- auth.js:', typeof auth !== 'undefined' ? '✅' : '❌');
+        console.log('- theme.js:', typeof ThemeManager !== 'undefined' ? '✅' : '❌');
+        console.log('- language.js:', typeof LanguageManager !== 'undefined' ? '✅' : '❌');
+        console.log('- grade-subscription.js:', typeof subscribeToGrade !== 'undefined' ? '✅' : '❌');
+        console.log('- mobile-notice.js: Check if notice appears on mobile portrait');
+        console.log('- pending-banner.js: Check if banner appears for pending users');
+    </script>
+</body>
+</html>

@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title data-translate="nav.login">Login - Elite Educational Center</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body style="background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%); min-height: 100vh;">
+    
+    <!-- Language & Theme Controls (Top Right) -->
+    <div style="position: fixed; top: 20px; right: 20px; z-index: 1000; display: flex; gap: 0.5rem;">
+        <button id="languageToggle" class="language-toggle">ع</button>
+        <button id="themeToggleNav" class="theme-toggle-btn">
+            <span id="themeIcon">🌙</span>
+        </button>
+    </div>
+
+    <div class="login-container">
+        <div class="login-form">
+            <div style="text-align: center; margin-bottom: 1.5rem;">
+                <img src="img/logo.png" alt="Elite Educational Center Logo" class="site-logo large" style="margin: 0 auto 1rem; display: block;">
+                <h2>Elite Educational Center</h2>
+            </div>
+            <h3 style="text-align: center; color: var(--primary-color); margin-bottom: 2rem;" data-translate="login.welcomeBack">Welcome Back!</h3>
+            <form id="loginForm">
+                <div class="form-group">
+                    <label for="email" data-translate="form.email">Email Address</label>
+                    <input type="email" id="email" name="email" placeholder="your@email.com" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="password" data-translate="form.password">Password</label>
+                    <input type="password" id="password" name="password" placeholder="Enter your password" required>
+                </div>
+
+                <div class="form-group">
+                    <div class="form-check">
+                        <input type="checkbox" id="remember" name="remember">
+                        <label for="remember" data-translate="login.rememberMe">Remember me</label>
+                    </div>
+                </div>
+
+                <button type="submit" class="btn btn-primary btn-block" data-translate="nav.login">Login</button>
+            </form>
+
+            <div class="login-links">
+                <p data-translate="login.demoAccounts">Demo Accounts:</p>
+                <div style="text-align: center; margin: 1rem 0; padding: 1rem; background: #f0f7ff; border-radius: 5px; font-size: 0.85rem;">
+                    <p><strong data-translate="login.student">Student:</strong> student@elitecenter.com / password123</p>
+                    <p><strong data-translate="login.teacher">Teacher:</strong> teacher@elitecenter.com / password123</p>
+                    <p><strong data-translate="login.admin">Admin:</strong> admin@elitecenter.com / password123</p>
+                </div>
+            </div>
+
+            <div style="text-align: center; margin-top: 1.5rem; padding-top: 1.5rem; border-top: 1px solid var(--border-color);">
+                <p><span data-translate="login.dontHaveAccount">Don't have an account?</span> <a href="register.html" data-translate="login.signUpHere">Sign up here</a></p>
+                <p style="margin-top: 0.5rem;"><a href="index.html" data-translate="login.backToHome">Back to Home</a></p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Alert Container -->
+    <div id="alertContainer" style="position: fixed; top: 100px; right: 20px; z-index: 9999;"></div>
+
+    <script src="js/auth.js"></script>
+    <script src="js/main.js"></script>
+    <script src="js/education-structure.js"></script>
+    <script src="js/language.js"></script>
+    <script src="js/theme.js"></script>
+    <script src="js/mobile-notice.js"></script>
+    <script>
+        // Setup theme toggle
+        window.addEventListener('DOMContentLoaded', function() {
+            const themeToggleNav = document.getElementById('themeToggleNav');
+            if (themeToggleNav) {
+                themeToggleNav.addEventListener('click', function() {
+                    const newTheme = ThemeManager.toggleTheme();
+                    updateThemeButton(newTheme);
+                });
+                updateThemeButton(ThemeManager.getTheme());
+            }
+        });
+        
+        function updateThemeButton(theme) {
+            const icon = document.getElementById('themeIcon');
+            const text = document.getElementById('themeText');
+            if (theme === 'dark') {
+                icon.textContent = '☀️';
+                text.textContent = 'Light';
+            } else {
+                icon.textContent = '🌙';
+                text.textContent = 'Dark';
+            }
+        }
+
+        // Redirect if already logged in
+        if (redirectIfLoggedIn()) {
+            // Will redirect automatically
+        }
+
+        document.getElementById('loginForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+
+            const email = document.getElementById('email').value;
+            const password = document.getElementById('password').value;
+            const submitBtn = e.target.querySelector('button[type="submit"]');
+
+            // Disable button and show loading
+            submitBtn.disabled = true;
+            submitBtn.textContent = 'Logging in...';
+            showLoading('Authenticating...');
+
+            // Simulate API delay
+            setTimeout(() => {
+                const result = auth.login(email, password);
+
+                hideLoading();
+                submitBtn.disabled = false;
+                submitBtn.textContent = 'Login';
+
+                if (result.success) {
+                    showAlert('Login successful! Redirecting...', 'success');
+                    setTimeout(() => {
+                        // Use RBAC for role-based redirection
+                        const user = result.user;
+                        let redirectUrl;
+                        
+                        if (typeof RBAC !== 'undefined') {
+                            redirectUrl = RBAC.getLoginRedirect(user.role);
+                        } else {
+                            // Fallback redirection
+                            const redirects = {
+                                'super_admin': 'admin-dashboard.html',
+                                'admin': 'admin-dashboard.html',
+                                'teacher': 'teacher-dashboard.html',
+                                'student': 'dashboard.html'
+                            };
+                            redirectUrl = redirects[user.role] || 'dashboard.html';
+                        }
+                        
+                        // Check for saved redirect
+                        const savedRedirect = sessionStorage.getItem('redirectAfterLogin');
+                        if (savedRedirect) {
+                            redirectUrl = savedRedirect;
+                            sessionStorage.removeItem('redirectAfterLogin');
+                        }
+                        
+                        window.location.href = redirectUrl;
+                    }, 1000);
+                } else {
+                    showAlert(result.message, result.isPending ? 'warning' : 'danger');
+                }
+            }, 800);
+        });
+
+        // Auto-fill demo credentials on focus (for convenience)
+        let emailFilled = false;
+        let passwordFilled = false;
+
+        document.getElementById('email').addEventListener('focus', function() {
+            if (!emailFilled && this.value === '') {
+                this.value = 'student@elitecenter.com';
+                emailFilled = true;
+            }
+        });
+
+        document.getElementById('password').addEventListener('focus', function() {
+            if (!passwordFilled && this.value === '') {
+                this.value = 'password123';
+                passwordFilled = true;
+            }
+        });
+    </script>
+</body>
+</html>

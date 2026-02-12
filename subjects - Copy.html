@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Subjects - Elite Educational Center</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <header>
+        <div class="navbar">
+            <div style="display: flex; align-items: center; gap: 1rem;">
+                <img src="img/logo.png" alt="Elite Educational Center Logo" class="site-logo">
+                <div class="logo">Elite <span>Educational Center</span></div>
+            </div>
+            <nav>
+                <a href="dashboard.html" data-translate="nav.dashboard">Dashboard</a>
+                <a href="subjects.html" data-translate="nav.subjects">Subjects</a>
+                <a href="support-tickets.html" data-translate="nav.support">Support</a>
+                <a href="settings.html" data-translate="nav.settings">Settings</a>
+            </nav>
+            <div class="navbar-controls">
+                <button id="languageToggle" class="language-toggle">ع</button>
+                <button id="themeToggleNav" class="theme-toggle-btn">
+                    <span id="themeIcon">🌙</span>
+                </button>
+                <div class="user-menu">
+                    <span class="user-name" id="userName">User</span>
+                    <button class="btn-logout" onclick="auth.logout()" data-translate="nav.logout">Logout</button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Alert Container -->
+    <div id="alertContainer"></div>
+
+    <!-- Main Content -->
+    <main class="content">
+        <div class="container">
+            <!-- Page Header -->
+            <div style="margin-bottom: 3rem;">
+                <h1 data-translate="subjects.title">Explore Our Subjects</h1>
+                <p class="text-muted" data-translate="subjects.browseDescription">Browse and subscribe to subjects to access video lessons and exams</p>
+            </div>
+
+            <!-- Filters -->
+            <div class="card" style="margin-bottom: 2rem;">
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1.5rem;">
+                    <div class="form-group" style="margin: 0;">
+                        <label for="filterLevel" data-translate="subjects.filterByLevel">Filter by Level</label>
+                        <select id="filterLevel">
+                            <option value="" data-translate="subjects.allLevels">All Levels</option>
+                        </select>
+                    </div>
+                    <div class="form-group" style="margin: 0;">
+                        <label for="filterGrade" data-translate="subjects.filterByGrade">Filter by Grade</label>
+                        <select id="filterGrade">
+                            <option value="" data-translate="subjects.allGrades">All Grades</option>
+                        </select>
+                    </div>
+                    <div class="form-group" style="margin: 0;">
+                        <label for="searchSubjects" data-translate="common.search">Search Subjects</label>
+                        <input type="text" id="searchSubjects" data-translate-placeholder="subjects.searchPlaceholder" placeholder="Search by subject name...">
+                    </div>
+                </div>
+            </div>
+
+            <!-- Subjects Grid -->
+            <div id="subjectsContainer" class="row">
+                <p class="text-muted" data-translate="common.loading">Loading subjects...</p>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-links">
+                <a href="dashboard.html" data-translate="nav.dashboard">Dashboard</a>
+                <a href="privacy-policy.html" data-translate="footer.privacyPolicy">Privacy</a>
+                <a href="support-tickets.html" data-translate="nav.support">Support</a>
+                <a href="contact.html" data-translate="nav.contact">Contact</a>
+            </div>
+            <div class="footer-copyright">
+                <p data-translate="footer.copyright">&copy; 2024 Elite Educational Center. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/auth.js"></script>
+    <script src="js/route-protection.js"></script>
+    <script src="js/main.js"></script>
+    <script src="js/education-structure.js"></script>
+    <script src="js/language.js"></script>
+    <script src="js/theme.js"></script>
+    <script src="js/role-manager.js"></script>
+    <script src="js/grade-subscription.js"></script>
+    <script src="js/mobile-notice.js"></script>
+    <script src="js/pending-banner.js"></script>
+    <script src="js/subjects.js"></script>
+    <script>
+        window.addEventListener('DOMContentLoaded', function() {
+            const themeToggleNav = document.getElementById('themeToggleNav');
+            if (themeToggleNav) {
+                themeToggleNav.addEventListener('click', function() {
+                    const newTheme = ThemeManager.toggleTheme();
+                    updateThemeButton(newTheme);
+                });
+                updateThemeButton(ThemeManager.getTheme());
+            }
+        });
+        
+        function updateThemeButton(theme) {
+            const icon = document.getElementById('themeIcon');
+            const text = document.getElementById('themeText');
+            if (theme === 'dark') {
+                icon.textContent = '☀️';
+                text.textContent = 'Light';
+            } else {
+                icon.textContent = '🌙';
+                text.textContent = 'Dark';
+            }
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title data-translate="adminApprovals.title">Pending Approvals - Elite Educational Center</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <header>
+        <div class="navbar">
+            <div style="display: flex; align-items: center; gap: 1rem;">
+                <img src="img/logo.png" alt="Elite Educational Center Logo" class="site-logo">
+                <div class="logo">Elite <span>Educational Center</span></div>
+            </div>
+            <nav>
+                <a href="admin-dashboard.html" data-translate="adminDash.dashboard">Dashboard</a>
+                <a href="admin-approvals.html" data-translate="adminDash.approvals">Approvals</a>
+                <a href="live-classes.html" data-translate="nav.liveClasses">Live Classes</a>
+                <a href="admin-support.html" data-translate="adminDash.support">Support</a>
+                <a href="settings.html" data-translate="nav.settings">Settings</a>
+            </nav>
+            <div class="navbar-controls">
+                <button id="languageToggle" class="language-toggle">ع</button>
+                <button id="themeToggleNav" class="theme-toggle-btn">
+                    <span id="themeIcon">🌙</span>
+                </button>
+                <div class="user-menu">
+                    <span class="user-name" id="userName">User</span>
+                    <button class="btn-logout" onclick="auth.logout()" data-translate="nav.logout">Logout</button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Alert Container -->
+    <div id="alertContainer"></div>
+
+    <!-- Main Content -->
+    <main class="content">
+        <div class="container">
+            <h1 class="page-title" data-translate="adminApprovals.title">Pending Approvals</h1>
+            <p class="text-muted" style="margin-bottom: 3rem;" data-translate="adminApprovals.subtitle">Review and approve teacher and admin applications</p>
+
+            <!-- Pending Teachers -->
+            <div class="card" style="margin-bottom: 2rem;">
+                <div class="card-header">
+                    <h3 data-translate="adminApprovals.pendingTeachers">Pending Teacher Applications</h3>
+                </div>
+                <div class="card-body">
+                    <div id="pendingTeachers">
+                        <p class="text-muted" data-translate="common.loading">Loading...</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Pending Admins -->
+            <div class="card">
+                <div class="card-header">
+                    <h3 data-translate="adminApprovals.pendingAdmins">Pending Admin Applications</h3>
+                </div>
+                <div class="card-body">
+                    <div id="pendingAdmins">
+                        <p class="text-muted" data-translate="common.loading">Loading...</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-links">
+                <a href="dashboard.html" data-translate="nav.dashboard">Dashboard</a>
+                <a href="privacy-policy.html" data-translate="footer.privacyPolicy">Privacy</a>
+                <a href="support-tickets.html" data-translate="nav.support">Support</a>
+                <a href="contact.html" data-translate="nav.contact">Contact</a>
+            </div>
+            <div class="footer-copyright">
+                <p data-translate="footer.copyright">&copy; 2024 Elite Educational Center. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/auth.js"></script>
+    <script src="js/rbac.js"></script>
+    <script src="js/route-protection.js"></script>
+    <script src="js/main.js"></script>
+    <script src="js/education-structure.js"></script>
+    <script src="js/language.js"></script>
+    <script src="js/theme.js"></script>
+    <script src="js/role-manager.js"></script>
+    <script src="js/mobile-notice.js"></script>
+    <script src="js/pending-banner.js"></script>
+    <script>
+        // Protect page - admin only
+        if (!protectPage(['admin'])) {
+            // Will redirect
+        }
+
+        window.addEventListener('DOMContentLoaded', function() {
+            updateHeaderUser();
+            loadPendingApprovals();
+
+            // Setup theme toggle
+            const themeToggleNav = document.getElementById('themeToggleNav');
+            if (themeToggleNav) {
+                themeToggleNav.addEventListener('click', function() {
+                    const newTheme = ThemeManager.toggleTheme();
+                    updateThemeButton(newTheme);
+                });
+                updateThemeButton(ThemeManager.getTheme());
+            }
+        });
+
+        function updateThemeButton(theme) {
+            const icon = document.getElementById('themeIcon');
+            if (icon) {
+                icon.textContent = theme === 'dark' ? '☀️' : '🌙';
+            }
+        }
+
+        function loadPendingApprovals() {
+            const users = JSON.parse(localStorage.getItem('users')) || [];
+            
+            const pendingTeachers = users.filter(u => u.role === 'teacher' && u.status === 'pending');
+            const pendingAdmins = users.filter(u => u.role === 'admin' && u.status === 'pending');
+
+            renderPendingTeachers(pendingTeachers);
+            renderPendingAdmins(pendingAdmins);
+        }
+
+        function renderPendingTeachers(teachers) {
+            const container = document.getElementById('pendingTeachers');
+            
+            if (teachers.length === 0) {
+                container.innerHTML = '<p class="text-muted">No pending teacher applications</p>';
+                return;
+            }
+
+            container.innerHTML = teachers.map(teacher => `
+                <div class="approval-card">
+                    <div class="approval-header">
+                        <div>
+                            <h4>${teacher.name}</h4>
+                            <p class="text-muted">${teacher.email}</p>
+                        </div>
+                        <span class="badge badge-warning">Pending</span>
+                    </div>
+                    <div class="approval-body">
+                        <p><strong>Role:</strong> Teacher</p>
+                        <p><strong>Applied:</strong> ${new Date(teacher.createdAt).toLocaleDateString()}</p>
+                        <p><strong>Selected Subjects:</strong></p>
+                        <ul>
+                            ${teacher.teachingSubjects.map(id => `<li>${getSubjectName(id)}</li>`).join('')}
+                        </ul>
+                    </div>
+                    <div class="approval-actions">
+                        <button class="btn btn-success btn-sm" onclick="approveUser(${teacher.id})">
+                            ✓ Approve
+                        </button>
+                        <button class="btn btn-danger btn-sm" onclick="rejectUser(${teacher.id})">
+                            ✗ Reject
+                        </button>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function renderPendingAdmins(admins) {
+            const container = document.getElementById('pendingAdmins');
+            
+            if (admins.length === 0) {
+                container.innerHTML = '<p class="text-muted">No pending admin applications</p>';
+                return;
+            }
+
+            container.innerHTML = admins.map(admin => `
+                <div class="approval-card">
+                    <div class="approval-header">
+                        <div>
+                            <h4>${admin.name}</h4>
+                            <p class="text-muted">${admin.email}</p>
+                        </div>
+                        <span class="badge badge-warning">Pending</span>
+                    </div>
+                    <div class="approval-body">
+                        <p><strong>Role:</strong> Admin</p>
+                        <p><strong>Applied:</strong> ${new Date(admin.createdAt).toLocaleDateString()}</p>
+                        <p><strong>Reason:</strong></p>
+                        <p style="background: var(--card-bg); padding: 1rem; border-radius: 5px; margin-top: 0.5rem;">
+                            ${admin.reason}
+                        </p>
+                    </div>
+                    <div class="approval-actions">
+                        <button class="btn btn-success btn-sm" onclick="approveUser(${admin.id})">
+                            ✓ Approve
+                        </button>
+                        <button class="btn btn-danger btn-sm" onclick="rejectUser(${admin.id})">
+                            ✗ Reject
+                        </button>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function getSubjectName(id) {
+            const subjects = {
+                1: 'Mathematics',
+                2: 'English Language',
+                3: 'Arabic Language',
+                4: 'Science',
+                5: 'Physics',
+                6: 'Chemistry',
+                7: 'Biology',
+                8: 'History',
+                9: 'Geography',
+                10: 'Computer Science'
+            };
+            return subjects[id] || 'Unknown';
+        }
+
+        function approveUser(userId) {
+            showConfirm('Are you sure you want to approve this user?', () => {
+                const users = JSON.parse(localStorage.getItem('users')) || [];
+                const userIndex = users.findIndex(u => u.id === userId);
+                
+                if (userIndex !== -1) {
+                    users[userIndex].status = 'active';
+                    users[userIndex].approvedAt = new Date().toISOString();
+                    users[userIndex].approvedBy = auth.getCurrentUser().id;
+                    
+                    localStorage.setItem('users', JSON.stringify(users));
+                    
+                    showAlert('User approved successfully!', 'success');
+                    loadPendingApprovals();
+                }
+            });
+        }
+
+        function rejectUser(userId) {
+            showConfirm('Are you sure you want to reject this user?', () => {
+                const users = JSON.parse(localStorage.getItem('users')) || [];
+                const userIndex = users.findIndex(u => u.id === userId);
+                
+                if (userIndex !== -1) {
+                    users[userIndex].status = 'rejected';
+                    users[userIndex].rejectedAt = new Date().toISOString();
+                    users[userIndex].rejectedBy = auth.getCurrentUser().id;
+                    
+                    localStorage.setItem('users', JSON.stringify(users));
+                    
+                    showAlert('User rejected', 'info');
+                    loadPendingApprovals();
+                }
+            });
+        }
+    </script>
+</body>
+</html>

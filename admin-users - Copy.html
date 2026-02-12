@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title data-translate="adminUsers.title">User Management - Elite Educational Center</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <header>
+        <div class="navbar">
+            <div style="display: flex; align-items: center; gap: 1rem;">
+                <img src="img/logo.png" alt="Elite Educational Center Logo" class="site-logo">
+                <div class="logo">Elite <span>Educational Center</span></div>
+            </div>
+            <nav>
+                <a href="admin-dashboard.html" data-translate="adminDash.dashboard">Dashboard</a>
+                <a href="admin-users.html" data-translate="adminDash.users">Users</a>
+                <a href="admin-subjects.html" data-translate="adminDash.subjects">Subjects</a>
+                <a href="admin-live.html" data-translate="adminDash.liveClasses">Live Classes</a>
+                <a href="admin-support.html" data-translate="adminDash.support">Support</a>
+            </nav>
+            <div class="navbar-controls">
+                <button id="languageToggle" class="language-toggle">ع</button>
+                <button id="themeToggleNav" class="theme-toggle-btn">
+                    <span id="themeIcon">🌙</span>
+                </button>
+                <div class="user-menu">
+                    <span class="user-name" id="userName">Admin</span>
+                    <button class="btn-logout" onclick="auth.logout()" data-translate="nav.logout">Logout</button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Alert Container -->
+    <div id="alertContainer"></div>
+
+    <!-- Main Content -->
+    <main class="content">
+        <div class="container">
+            <h1 data-translate="adminUsers.title">User Management</h1>
+            <p class="text-muted" style="margin-bottom: 2rem;" data-translate="adminUsers.subtitle">Manage all platform users</p>
+
+            <!-- Tabs -->
+            <div class="tabs-container">
+                <div class="tabs-nav">
+                    <button class="tab-btn active" onclick="switchUserTab('students')" data-translate="adminUsers.students">Students</button>
+                    <button class="tab-btn" onclick="switchUserTab('teachers')" data-translate="adminUsers.teachers">Teachers</button>
+                    <button class="tab-btn" onclick="switchUserTab('admins')" data-translate="adminUsers.admins">Admins</button>
+                </div>
+
+                <!-- Students Tab -->
+                <div id="tab-students" class="tab-content active">
+                    <div class="card">
+                        <div class="card-header">
+                            <h3 data-translate="adminUsers.allStudents">All Students</h3>
+                            <input type="text" id="searchStudents" data-translate-placeholder="adminUsers.searchStudents" placeholder="Search students...">
+                        </div>
+                        <div class="card-body" id="studentsContent">
+                            <!-- Students will be loaded here -->
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Teachers Tab -->
+                <div id="tab-teachers" class="tab-content">
+                    <div class="card">
+                        <div class="card-header">
+                            <h3 data-translate="adminUsers.allTeachers">All Teachers</h3>
+                            <input type="text" id="searchTeachers" data-translate-placeholder="adminUsers.searchTeachers" placeholder="Search teachers...">
+                        </div>
+                        <div class="card-body" id="teachersContent">
+                            <!-- Teachers will be loaded here -->
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Admins Tab -->
+                <div id="tab-admins" class="tab-content">
+                    <div class="card">
+                        <div class="card-header">
+                            <h3 data-translate="adminUsers.allAdmins">All Admins</h3>
+                        </div>
+                        <div class="card-body" id="adminsContent">
+                            <!-- Admins will be loaded here -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-links">
+                <a href="privacy-policy.html" data-translate="footer.privacyPolicy">Privacy Policy</a>
+                <a href="terms.html" data-translate="footer.terms">Terms & Conditions</a>
+                <a href="contact.html" data-translate="nav.contact">Contact</a>
+            </div>
+            <div class="footer-copyright">
+                <p data-translate="footer.copyright">&copy; 2024 Elite Educational Center. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/auth.js"></script>
+    <script src="js/rbac.js"></script>
+    <script src="js/route-protection.js"></script>
+    <script src="js/main.js"></script>
+    <script src="js/education-structure.js"></script>
+    <script src="js/language.js"></script>
+    <script src="js/theme.js"></script>
+    <script src="js/mobile-notice.js"></script>
+    <script src="js/admin.js"></script>
+    <script>
+        window.addEventListener('DOMContentLoaded', function() {
+            const themeToggleNav = document.getElementById('themeToggleNav');
+            if (themeToggleNav) {
+                themeToggleNav.addEventListener('click', function() {
+                    const newTheme = ThemeManager.toggleTheme();
+                    updateThemeButton(newTheme);
+                });
+                updateThemeButton(ThemeManager.getTheme());
+            }
+        });
+        
+        function updateThemeButton(theme) {
+            const icon = document.getElementById('themeIcon');
+            if (icon) {
+                icon.textContent = theme === 'dark' ? '☀️' : '🌙';
+            }
+        }
+
+        // Protect page
+        protectPage(['admin', 'super_admin']);
+        updateHeaderUser();
+    </script>
+</body>
+</html>

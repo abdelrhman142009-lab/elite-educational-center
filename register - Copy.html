@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title data-translate="nav.register">Sign Up - Elite Educational Center</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body style="background: linear-gradient(135deg, var(--primary-color) 0%, #1a4d7a 100%); min-height: 100vh;">
+    
+    <!-- Language & Theme Controls -->
+    <div style="position: fixed; top: 20px; right: 20px; z-index: 1000; display: flex; gap: 0.5rem;">
+        <button id="languageToggle" class="language-toggle">ع</button>
+        <button id="themeToggleNav" class="theme-toggle-btn">
+            <span id="themeIcon">🌙</span>
+        </button>
+    </div>
+
+    <div class="login-container">
+        <div class="login-form" style="max-width: 600px;">
+            <div style="text-align: center; margin-bottom: 1.5rem;">
+                <img src="img/logo.png" alt="Elite Educational Center Logo" class="site-logo large" style="margin: 0 auto 1rem; display: block;">
+                <h2>Elite Educational Center</h2>
+            </div>
+            <h3 style="text-align: center; color: var(--primary-color); margin-bottom: 2rem;" data-translate="register.title">Create Your Account</h3>
+            
+            <!-- Step 1: Role Selection -->
+            <div id="step1" class="registration-step">
+                <h4 style="text-align: center; margin-bottom: 1.5rem; color: var(--heading-color);" data-translate="register.selectRole">Select Your Role</h4>
+                
+                <div class="role-selection">
+                    <div class="role-card" onclick="selectRole('student')">
+                        <div class="role-icon">👨‍🎓</div>
+                        <h4 data-translate="register.studentRole">Student</h4>
+                        <p data-translate="register.studentDesc">Access courses, watch videos, and take exams</p>
+                    </div>
+                    
+                    <div class="role-card" onclick="selectRole('teacher')">
+                        <div class="role-icon">👨‍🏫</div>
+                        <h4 data-translate="register.teacherRole">Teacher</h4>
+                        <p data-translate="register.teacherDesc">Upload videos, create exams, and manage content</p>
+                        <small style="color: var(--accent-color); font-weight: 600;" data-translate="register.requiresApproval">Requires Admin Approval</small>
+                    </div>
+                    
+                    <div class="role-card" onclick="selectRole('admin')">
+                        <div class="role-icon">👨‍💼</div>
+                        <h4 data-translate="register.adminRole">Admin</h4>
+                        <p data-translate="register.adminDesc">Manage platform, approve users, and handle support</p>
+                        <small style="color: var(--accent-color); font-weight: 600;" data-translate="register.requiresSuperApproval">Requires Super Admin Approval</small>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Step 2: Student Registration -->
+            <div id="step2-student" class="registration-step" style="display: none;">
+                <button class="btn btn-outline btn-sm" onclick="goBack()" style="margin-bottom: 1rem;"><span data-translate="register.back">← Back</span></button>
+                <h4 style="text-align: center; margin-bottom: 1.5rem; color: var(--heading-color);" data-translate="register.studentRegistration">Student Registration</h4>
+                
+                <form id="studentForm">
+                    <div class="form-group">
+                        <label for="studentName"><span data-translate="register.fullName">Full Name</span> *</label>
+                        <input type="text" id="studentName" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="studentEmail"><span data-translate="register.emailAddress">Email Address</span> *</label>
+                        <input type="email" id="studentEmail" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="studentPassword"><span data-translate="register.password">Password</span> *</label>
+                        <input type="password" id="studentPassword" required minlength="6">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="studentLevel"><span data-translate="register.educationLevel">Education Level</span> *</label>
+                        <select id="studentLevel" required onchange="updateGrades()">
+                            <option value="" data-translate="register.selectLevel">Select Level</option>
+                            <option value="Foundation">تأسيس (Foundation) - 2 Years</option>
+                            <option value="Primary">Primary - 6 Years</option>
+                            <option value="Preparatory">Preparatory - 3 Years</option>
+                            <option value="Secondary">Secondary - 3 Years</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="studentGrade"><span data-translate="register.grade">Grade/Year</span> *</label>
+                        <select id="studentGrade" required disabled>
+                            <option value="" data-translate="register.selectGrade">Select Grade</option>
+                        </select>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary btn-block" data-translate="register.createStudentAccount">Create Student Account</button>
+                </form>
+            </div>
+
+            <!-- Step 2: Teacher Registration -->
+            <div id="step2-teacher" class="registration-step" style="display: none;">
+                <button class="btn btn-outline btn-sm" onclick="goBack()" style="margin-bottom: 1rem;"><span data-translate="register.back">← Back</span></button>
+                <h4 style="text-align: center; margin-bottom: 1.5rem; color: var(--heading-color);" data-translate="register.teacherRegistration">Teacher Registration</h4>
+                
+                <div class="alert alert-info" style="margin-bottom: 1.5rem;">
+                    <strong data-translate="common.note">Note:</strong> <span data-translate="auth.pendingMessage">Your account will be pending approval. Admin must approve before you can access the platform.</span>
+                </div>
+
+                <form id="teacherForm">
+                    <div class="form-group">
+                        <label for="teacherName"><span data-translate="register.fullName">Full Name</span> *</label>
+                        <input type="text" id="teacherName" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="teacherEmail"><span data-translate="register.emailAddress">Email Address</span> *</label>
+                        <input type="email" id="teacherEmail" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="teacherPassword"><span data-translate="register.password">Password</span> *</label>
+                        <input type="password" id="teacherPassword" required minlength="6">
+                    </div>
+
+                    <div class="form-group">
+                        <label data-translate="auth.selectSubjects">Select Your Subjects (1-2 subjects) *</label>
+                        <div id="teacherSubjects" class="subject-checkboxes">
+                            <!-- Will be populated by JavaScript -->
+                        </div>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary btn-block" data-translate="register.createTeacherAccount">Submit for Approval</button>
+                </form>
+            </div>
+
+            <!-- Step 2: Admin Registration -->
+            <div id="step2-admin" class="registration-step" style="display: none;">
+                <button class="btn btn-outline btn-sm" onclick="goBack()" style="margin-bottom: 1rem;"><span data-translate="register.back">← Back</span></button>
+                <h4 style="text-align: center; margin-bottom: 1.5rem; color: var(--heading-color);" data-translate="register.adminRegistration">Admin Registration</h4>
+                
+                <div class="alert alert-warning" style="margin-bottom: 1.5rem;">
+                    <strong data-translate="common.important">Important:</strong> <span data-translate="auth.requiresSuperApproval">Admin accounts require Super Admin approval. You will not have access until approved.</span>
+                </div>
+
+                <form id="adminForm">
+                    <div class="form-group">
+                        <label for="adminName"><span data-translate="register.fullName">Full Name</span> *</label>
+                        <input type="text" id="adminName" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="adminEmail"><span data-translate="register.emailAddress">Email Address</span> *</label>
+                        <input type="email" id="adminEmail" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="adminPassword"><span data-translate="register.password">Password</span> *</label>
+                        <input type="password" id="adminPassword" required minlength="6">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="adminReason"><span data-translate="auth.provideReason">Reason for Admin Access</span> *</label>
+                        <textarea id="adminReason" rows="3" required placeholder="Explain why you need admin access..."></textarea>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary btn-block" data-translate="register.createAdminAccount">Submit for Approval</button>
+                </form>
+            </div>
+
+            <div style="text-align: center; margin-top: 1.5rem; padding-top: 1.5rem; border-top: 1px solid var(--border-color);">
+                <p><span data-translate="register.alreadyHaveAccount">Already have an account?</span> <a href="login.html" data-translate="register.signInHere">Sign in here</a></p>
+                <p style="margin-top: 0.5rem;"><a href="index.html" data-translate="login.backToHome">Back to Home</a></p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Alert Container -->
+    <div id="alertContainer" style="position: fixed; top: 100px; right: 20px; z-index: 9999;"></div>
+
+    <script src="js/auth.js"></script>
+    <script src="js/main.js"></script>
+    <script src="js/education-structure.js"></script>
+    <script src="js/language.js"></script>
+    <script src="js/theme.js"></script>
+    <script src="js/mobile-notice.js"></script>
+    <script src="js/registration.js"></script>

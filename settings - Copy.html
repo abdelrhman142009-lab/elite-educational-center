@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Settings - Elite Educational Center</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <header>
+        <div class="navbar">
+            <div style="display: flex; align-items: center; gap: 1rem;">
+                <img src="img/logo.png" alt="Elite Educational Center Logo" class="site-logo">
+                <div class="logo">Elite <span>Educational Center</span></div>
+            </div>
+            <nav>
+                <a href="dashboard.html" data-translate="nav.dashboard">Dashboard</a>
+                <a href="subjects.html" data-translate="nav.subjects">Subjects</a>
+                <a href="support-tickets.html" data-translate="nav.support">Support</a>
+                <a href="settings.html" data-translate="nav.settings">Settings</a>
+            </nav>
+            <div class="navbar-controls">
+                <button id="languageToggle" class="language-toggle">ع</button>
+                <button id="themeToggleNav" class="theme-toggle-btn">
+                    <span id="themeIcon">🌙</span>
+                </button>
+                <div class="user-menu">
+                    <span class="user-name" id="userName">User</span>
+                    <button class="btn-logout" onclick="auth.logout()" data-translate="nav.logout">Logout</button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Alert Container -->
+    <div id="alertContainer"></div>
+
+    <!-- Main Content -->
+    <main class="content">
+        <div class="container" style="max-width: 900px;">
+            <!-- Page Header -->
+            <div style="margin-bottom: 3rem;">
+                <h1>Settings</h1>
+                <p class="text-muted">Manage your account preferences and settings</p>
+            </div>
+
+            <!-- Theme Settings -->
+            <div class="settings-section">
+                <h3>⚙️ Appearance</h3>
+                <div class="setting-item">
+                    <div>
+                        <div class="setting-label">Dark Mode</div>
+                        <div class="setting-description">Switch between light and dark theme</div>
+                    </div>
+                    <label class="theme-toggle">
+                        <input type="checkbox" id="themeToggle">
+                        <span class="theme-slider"></span>
+                    </label>
+                </div>
+            </div>
+
+            <!-- Profile Settings -->
+            <div class="settings-section">
+                <h3>👤 Profile Information</h3>
+                <form id="profileForm">
+                    <div class="form-group">
+                        <label for="profileName">Full Name</label>
+                        <input type="text" id="profileName" name="profileName" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="profileEmail">Email Address</label>
+                        <input type="email" id="profileEmail" name="profileEmail" required disabled>
+                        <small class="text-muted">Email cannot be changed</small>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="profilePhone">Phone Number</label>
+                        <input type="tel" id="profilePhone" name="profilePhone" placeholder="+20 123 456 7890">
+                    </div>
+
+                    <button type="submit" class="btn btn-primary">
+                        💾 Save Profile
+                    </button>
+                </form>
+            </div>
+
+            <!-- Password Settings -->
+            <div class="settings-section">
+                <h3>🔒 Change Password</h3>
+                <form id="passwordForm">
+                    <div class="form-group">
+                        <label for="currentPassword">Current Password</label>
+                        <input type="password" id="currentPassword" name="currentPassword" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="newPassword">New Password</label>
+                        <input type="password" id="newPassword" name="newPassword" required minlength="6">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="confirmPassword">Confirm New Password</label>
+                        <input type="password" id="confirmPassword" name="confirmPassword" required minlength="6">
+                    </div>
+
+                    <button type="submit" class="btn btn-primary">
+                        🔑 Update Password
+                    </button>
+                </form>
+            </div>
+
+            <!-- Notification Settings -->
+            <div class="settings-section">
+                <h3>🔔 Notifications</h3>
+                <div class="setting-item">
+                    <div>
+                        <div class="setting-label">Email Notifications</div>
+                        <div class="setting-description">Receive updates via email</div>
+                    </div>
+                    <label class="theme-toggle">
+                        <input type="checkbox" id="emailNotifications" checked>
+                        <span class="theme-slider"></span>
+                    </label>
+                </div>
+                <div class="setting-item">
+                    <div>
+                        <div class="setting-label">Exam Reminders</div>
+                        <div class="setting-description">Get notified about upcoming exams</div>
+                    </div>
+                    <label class="theme-toggle">
+                        <input type="checkbox" id="examReminders" checked>
+                        <span class="theme-slider"></span>
+                    </label>
+                </div>
+            </div>
+
+            <!-- Danger Zone -->
+            <div class="settings-section" style="border: 2px solid var(--accent-color);">
+                <h3 style="color: var(--accent-color);">⚠️ Danger Zone</h3>
+                <div class="setting-item">
+                    <div>
+                        <div class="setting-label">Delete Account</div>
+                        <div class="setting-description">Permanently delete your account and all data</div>
+                    </div>
+                    <button class="btn btn-danger btn-sm" onclick="deleteAccount()">
+                        Delete Account
+                    </button>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-links">
+                <a href="privacy-policy.html" data-translate="footer.privacyPolicy">Privacy Policy</a>
+                <a href="terms.html" data-translate="footer.terms">Terms & Conditions</a>
+                <a href="refund-policy.html" data-translate="footer.refundPolicy">Refund Policy</a>
+                <a href="contact.html" data-translate="nav.contact">Contact Us</a>
+            </div>
+            <div class="footer-copyright">
+                <p data-translate="footer.copyright">&copy; 2024 Elite Educational Center. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/auth.js"></script>
+    <script src="js/route-protection.js"></script>
+    <script src="js/main.js"></script>
+    <script src="js/education-structure.js"></script>
+    <script src="js/language.js"></script>
+    <script src="js/theme.js"></script>
+    <script src="js/role-manager.js"></script>
+    <script src="js/mobile-notice.js"></script>
+    <script src="js/pending-banner.js"></script>
+    <script>
+        window.addEventListener('DOMContentLoaded', function() {
+            const themeToggleNav = document.getElementById('themeToggleNav');
+            if (themeToggleNav) {
+                themeToggleNav.addEventListener('click', function() {
+                    const newTheme = ThemeManager.toggleTheme();
+                    updateThemeButton(newTheme);
+                });
+                updateThemeButton(ThemeManager.getTheme());
+            }
+        });
+        
+        function updateThemeButton(theme) {
+            const icon = document.getElementById('themeIcon');
+            const text = document.getElementById('themeText');
+            if (theme === 'dark') {
+                icon.textContent = '☀️';
+                text.textContent = 'Light';
+            } else {
+                icon.textContent = '🌙';
+                text.textContent = 'Dark';
+            }
+        }
+
+        // Protect page
+        protectPage();
+        updateHeaderUser();
+
+        // Load user data
+        const user = auth.getCurrentUser();
+        document.getElementById('profileName').value = user.name;
+        document.getElementById('profileEmail').value = user.email;
+        if (user.phone) {
+            document.getElementById('profilePhone').value = user.phone;
+        }
+
+        // Profile form
+        document.getElementById('profileForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const name = document.getElementById('profileName').value.trim();
+            const phone = document.getElementById('profilePhone').value.trim();
+
+            if (!name) {
+                showAlert('Name is required', 'danger');
+                return;
+            }
+
+            showLoading('Updating profile...');
+
+            setTimeout(() => {
+                // Update user
+                user.name = name;
+                user.phone = phone;
+                localStorage.setItem('currentUser', JSON.stringify(user));
+
+                // Update in users array
+                const users = JSON.parse(localStorage.getItem('users'));
+                const userIndex = users.findIndex(u => u.id === user.id);
+                if (userIndex !== -1) {
+                    users[userIndex].name = name;
+                    users[userIndex].phone = phone;
+                    localStorage.setItem('users', JSON.stringify(users));
+                }
+
+                hideLoading();
+                showAlert('Profile updated successfully!', 'success');
+                updateHeaderUser();
+            }, 800);
+        });
+
+        // Password form
+        document.getElementById('passwordForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const current = document.getElementById('currentPassword').value;
+            const newPass = document.getElementById('newPassword').value;
+            const confirm = document.getElementById('confirmPassword').value;
+
+            if (current !== user.password) {
+                showAlert('Current password is incorrect', 'danger');
+                return;
+            }
+
+            if (newPass.length < 6) {
+                showAlert('New password must be at least 6 characters', 'danger');
+                return;
+            }
+
+            if (newPass !== confirm) {
+                showAlert('Passwords do not match', 'danger');
+                return;
+            }
+
+            showLoading('Updating password...');
+
+            setTimeout(() => {
+                // Update password
+                user.password = newPass;
+                localStorage.setItem('currentUser', JSON.stringify(user));
+
+                // Update in users array
+                const users = JSON.parse(localStorage.getItem('users'));
+                const userIndex = users.findIndex(u => u.id === user.id);
+                if (userIndex !== -1) {
+                    users[userIndex].password = newPass;
+                    localStorage.setItem('users', JSON.stringify(users));
+                }
+
+                hideLoading();
+                showAlert('Password updated successfully!', 'success');
+                document.getElementById('passwordForm').reset();
+            }, 800);
+        });
+
+        // Delete account
+        function deleteAccount() {
+            showConfirm(
+                'Are you sure you want to delete your account? This action cannot be undone!',
+                () => {
+                    showAlert('Account deletion is not available in demo mode', 'info');
+                }
+            );
+        }
+
+        // Notification toggles
+        document.getElementById('emailNotifications').addEventListener('change', function() {
+            const enabled = this.checked;
+            localStorage.setItem(`emailNotifications_${user.id}`, enabled);
+            showAlert(`Email notifications ${enabled ? 'enabled' : 'disabled'}`, 'success');
+        });
+
+        document.getElementById('examReminders').addEventListener('change', function() {
+            const enabled = this.checked;
+            localStorage.setItem(`examReminders_${user.id}`, enabled);
+            showAlert(`Exam reminders ${enabled ? 'enabled' : 'disabled'}`, 'success');
+        });
+
+        // Load notification preferences
+        const emailNotif = localStorage.getItem(`emailNotifications_${user.id}`);
+        const examRem = localStorage.getItem(`examReminders_${user.id}`);
+        if (emailNotif !== null) document.getElementById('emailNotifications').checked = emailNotif === 'true';
+        if (examRem !== null) document.getElementById('examReminders').checked = examRem === 'true';
+    </script>
+</body>
+</html>

@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title data-translate="nav.teachers">Our Teachers - Elite Educational Center</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <header>
+        <div class="navbar">
+            <div style="display: flex; align-items: center; gap: 1rem;">
+                <img src="img/logo.png" alt="Elite Educational Center Logo" class="site-logo">
+                <div class="logo">Elite <span>Educational Center</span></div>
+            </div>
+            <nav>
+                <a href="index.html" data-translate="nav.home">Home</a>
+                <a href="index.html#features" data-translate="nav.features">Features</a>
+                <a href="contact.html" data-translate="nav.contact">Contact</a>
+            </nav>
+            <div class="navbar-controls">
+                <a href="login.html" class="btn btn-primary btn-sm" data-translate="nav.login">Login</a>
+                <button id="languageToggle" class="language-toggle">ع</button>
+                <button id="themeToggleNav" class="theme-toggle-btn">
+                    <span id="themeIcon">🌙</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="content">
+        <div class="container">
+            <!-- Page Header -->
+            <div style="text-align: center; margin-bottom: 3rem;">
+                <h1 data-translate="teachers.title">Meet Our Expert Teachers</h1>
+                <p class="text-muted" style="font-size: 1.1rem;" data-translate="teachers.subtitle">Experienced educators dedicated to your success</p>
+            </div>
+
+            <!-- Filter Section -->
+            <div class="card" style="margin-bottom: 2rem;">
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1.5rem;">
+                    <div class="form-group" style="margin: 0;">
+                        <label for="subjectFilter" data-translate="teachers.filterBySubject">Filter by Subject</label>
+                        <select id="subjectFilter" onchange="filterTeachers()">
+                            <option value="" data-translate="teachers.allSubjects">All Subjects</option>
+                            <option value="arabic" data-translate="subject.arabic">Arabic Language</option>
+                            <option value="english" data-translate="subject.english">English Language</option>
+                            <option value="math" data-translate="subject.math">Mathematics</option>
+                            <option value="science" data-translate="subject.science">Science</option>
+                            <option value="physics" data-translate="subject.physics">Physics</option>
+                            <option value="chemistry" data-translate="subject.chemistry">Chemistry</option>
+                            <option value="biology" data-translate="subject.biology">Biology</option>
+                            <option value="social" data-translate="subject.social">Social Studies</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Teachers Grid -->
+            <div id="teachersContainer" class="row">
+                <!-- Arabic Teachers -->
+                <div class="card teacher-card" data-subject="arabic">
+                    <div style="text-align: center; margin-bottom: 1rem;">
+                        <div style="width: 100px; height: 100px; border-radius: 50%; background: linear-gradient(135deg, var(--primary-color), var(--secondary-color)); margin: 0 auto; display: flex; align-items: center; justify-content: center; color: white; font-size: 2.5rem; font-weight: bold;">
+                            AH
+                        </div>
+                    </div>
+                    <h3 style="text-align: center; margin-bottom: 0.5rem;">Dr. Ahmed Hassan</h3>
+                    <p style="text-align: center; color: var(--accent-color); font-weight: 600; margin-bottom: 1rem;">📖 <span data-translate="subject.arabic">Arabic Language</span></p>
+                    <p style="color: var(--text-secondary); margin-bottom: 1rem;" data-translate="teachers.ahmedDesc">Ph.D. in Arabic Literature with 15 years of teaching experience. Specializes in classical and modern Arabic.</p>
+                    <div style="background: var(--light-bg); padding: 1rem; border-radius: 5px; margin-bottom: 1rem;">
+                        <p style="margin: 0.25rem 0;"><strong data-translate="teachers.education">Education:</strong> Ph.D. Arabic Literature</p>
+                        <p style="margin: 0.25rem 0;"><strong data-translate="teachers.experience">Experience:</strong> 15 <span data-translate="teachers.years">years</span></p>
+                        <p style="margin: 0.25rem 0;"><strong data-translate="teachers.students">Students:</strong> 500+</p>
+                    </div>
+                </div>
+
+                <!-- English Teachers -->
+                <div class="card teacher-card" data-subject="english">
+                    <div style="text-align: center; margin-bottom: 1rem;">
+                        <div style="width: 100px; height: 100px; border-radius: 50%; background: linear-gradient(135deg, var(--primary-color), var(--secondary-color)); margin: 0 auto; display: flex; align-items: center; justify-content: center; color: white; font-size: 2.5rem; font-weight: bold;">
+                            SJ
+                        </div>
+                    </div>
+                    <h3 style="text-align: center; margin-bottom: 0.5rem;">Sarah Johnson</h3>
+                    <p style="text-align: center; color: var(--accent-color); font-weight: 600; margin-bottom: 1rem;">📚 <span data-translate="subject.english">English Language</span></p>
+                    <p style="color: var(--text-secondary); margin-bottom: 1rem;" data-translate="teachers.sarahDesc">Master's in English Education. Native speaker with expertise in grammar, literature, and communication skills.</p>
+                    <div style="background: var(--light-bg); padding: 1rem; border-radius: 5px; margin-bottom: 1rem;">
+                        <p style="margin: 0.25rem 0;"><strong data-translate="teachers.education">Education:</strong> M.A. English Education</p>
+                        <p style="margin: 0.25rem 0;"><strong data-translate="teachers.experience">Experience:</strong> 12 <span data-translate="teachers.years">years</span></p>
+                        <p style="margin: 0.25rem 0;"><strong data-translate="teachers.students">Students:</strong> 450+</p>
+                    </div>
+                </div>
+
+                <!-- Math Teachers -->
+                <div class="card teacher-card" data-subject="math">
+                    <div style="text-align: center; margin-bottom: 1rem;">
+                        <div style="width: 100px; height: 100px; border-radius: 50%; background: linear-gradient(135deg, var(--primary-color), var(--secondary-color)); margin: 0 auto; display: flex; align-items: center; justify-content: center; color: white; font-size: 2.5rem; font-weight: bold;">
+                            MK
+                        </div>
+                    </div>
+                    <h3 style="text-align: center; margin-bottom: 0.5rem;">Prof. Mohamed Khalil</h3>
+                    <p style="text-align: center; color: var(--accent-color); font-weight: 600; margin-bottom: 1rem;">🔢 <span data-translate="subject.math">Mathematics</span></p>
+                    <p style="color: var(--text-secondary); margin-bottom: 1rem;" data-translate="teachers.mohamedDesc">Professor of Mathematics with expertise in algebra, calculus, and problem-solving techniques.</p>
+                    <div style="background: var(--light-bg); padding: 1rem; border-radius: 5px; margin-bottom: 1rem;">
+                        <p style="margin: 0.25rem 0;"><strong data-translate="teachers.education">Education:</strong> Ph.D. Mathematics</p>
+                        <p style="margin: 0.25rem 0;"><strong data-translate="teachers.experience">Experience:</strong> 20 <span data-translate="teachers.years">years</span></p>
+                        <p style="margin: 0.25rem 0;"><strong data-translate="teachers.students">Students:</strong> 600+</p>
+                    </div>
+                </div>
+
+                <!-- Physics Teachers -->
+                <div class="card teacher-card" data-subject="physics">
+                    <div style="text-align: center; margin-bottom: 1rem;">
+                        <div style="width: 100px; height: 100px; border-radius: 50%; background: linear-gradient(135deg, var(--primary-color), var(--secondary-color)); margin: 0 auto; display: flex; align-items: center; justify-content: center; color: white; font-size: 2.5rem; font-weight: bold;">
+                            DA
+                        </div>
+                    </div>
+                    <h3 style="text-align: center; margin-bottom: 0.5rem;">Dr. David Anderson</h3>
+                    <p style="text-align: center; color: var(--accent-color); font-weight: 600; margin-bottom: 1rem;">⚛️ <span data-translate="subject.physics">Physics</span></p>
+                    <p style="color: var(--text-secondary); margin-bottom: 1rem;" data-translate="teachers.davidDesc">Ph.D. in Physics with focus on mechanics, electricity, and modern physics concepts.</p>
+                    <div style="background: var(--light-bg); padding: 1rem; border-radius: 5px; margin-bottom: 1rem;">
+                        <p style="margin: 0.25rem 0;"><strong data-translate="teachers.education">Education:</strong> Ph.D. Physics</p>
+                        <p style="margin: 0.25rem 0;"><strong data-translate="teachers.experience">Experience:</strong> 18 <span data-translate="teachers.years">years</span></p>
+                        <p style="margin: 0.25rem 0;"><strong data-translate="teachers.students">Students:</strong> 400+</p>
+                    </div>
+                </div>
+
+                <!-- Chemistry Teachers -->
+                <div class="card teacher-card" data-subject="chemistry">
+                    <div style="text-align: center; margin-bottom: 1rem;">
+                        <div style="width: 100px; height: 100px; border-radius: 50%; background: linear-gradient(135deg, var(--primary-color), var(--secondary-color)); margin: 0 auto; display: flex; align-items: center; justify-content: center; color: white; font-size: 2.5rem; font-weight: bold;">
+                            LM
+                        </div>
+                    </div>
+                    <h3 style="text-align: center; margin-bottom: 0.5rem;">Dr. Layla Mahmoud</h3>
+                    <p style="text-align: center; color: var(--accent-color); font-weight: 600; margin-bottom: 1rem;">🧪 <span data-translate="subject.chemistry">Chemistry</span></p>
+                    <p style="color: var(--text-secondary); margin-bottom: 1rem;" data-translate="teachers.laylaDesc">Chemistry expert specializing in organic, inorganic, and analytical chemistry with practical lab experience.</p>
+                    <div style="background: var(--light-bg); padding: 1rem; border-radius: 5px; margin-bottom: 1rem;">
+                        <p style="margin: 0.25rem 0;"><strong data-translate="teachers.education">Education:</strong> Ph.D. Chemistry</p>
+                        <p style="margin: 0.25rem 0;"><strong data-translate="teachers.experience">Experience:</strong> 14 <span data-translate="teachers.years">years</span></p>
+                        <p style="margin: 0.25rem 0;"><strong data-translate="teachers.students">Students:</strong> 380+</p>
+                    </div>
+                </div>
+
+                <!-- Biology Teachers -->
+                <div class="card teacher-card" data-subject="biology">
+                    <div style="text-align: center; margin-bottom: 1rem;">
+                        <div style="width: 100px; height: 100px; border-radius: 50%; background: linear-gradient(135deg, var(--primary-color), var(--secondary-color)); margin: 0 auto; display: flex; align-items: center; justify-content: center; color: white; font-size: 2.5rem; font-weight: bold;">
+                            RW
+                        </div>
+                    </div>
+                    <h3 style="text-align: center; margin-bottom: 0.5rem;">Dr. Robert Wilson</h3>
+                    <p style="text-align: center; color: var(--accent-color); font-weight: 600; margin-bottom: 1rem;">🧬 <span data-translate="subject.biology">Biology</span></p>
+                    <p style="color: var(--text-secondary); margin-bottom: 1rem;" data-translate="teachers.robertDesc">Biology specialist with expertise in genetics, ecology, and human anatomy. Makes complex concepts simple.</p>
+                    <div style="background: var(--light-bg); padding: 1rem; border-radius: 5px; margin-bottom: 1rem;">
+                        <p style="margin: 0.25rem 0;"><strong data-translate="teachers.education">Education:</strong> Ph.D. Biology</p>
+                        <p style="margin: 0.25rem 0;"><strong data-translate="teachers.experience">Experience:</strong> 16 <span data-translate="teachers.years">years</span></p>
+                        <p style="margin: 0.25rem 0;"><strong data-translate="teachers.students">Students:</strong> 420+</p>
+                    </div>
+                </div>
+
+                <!-- Science Teachers -->
+                <div class="card teacher-card" data-subject="science">
+                    <div style="text-align: center; margin-bottom: 1rem;">
+                        <div style="width: 100px; height: 100px; border-radius: 50%; background: linear-gradient(135deg, var(--primary-color), var(--secondary-color)); margin: 0 auto; display: flex; align-items: center; justify-content: center; color: white; font-size: 2.5rem; font-weight: bold;">
+                            FA
+                        </div>
+                    </div>
+                    <h3 style="text-align: center; margin-bottom: 0.5rem;">Fatima Ali</h3>
+                    <p style="text-align: center; color: var(--accent-color); font-weight: 600; margin-bottom: 1rem;">🔬 <span data-translate="subject.science">General Science</span></p>
+                    <p style="color: var(--text-secondary); margin-bottom: 1rem;" data-translate="teachers.fatimaDesc">Experienced science educator for primary and preparatory levels. Passionate about hands-on learning.</p>
+                    <div style="background: var(--light-bg); padding: 1rem; border-radius: 5px; margin-bottom: 1rem;">
+                        <p style="margin: 0.25rem 0;"><strong data-translate="teachers.education">Education:</strong> M.Sc. Science Education</p>
+                        <p style="margin: 0.25rem 0;"><strong data-translate="teachers.experience">Experience:</strong> 10 <span data-translate="teachers.years">years</span></p>
+                        <p style="margin: 0.25rem 0;"><strong data-translate="teachers.students">Students:</strong> 350+</p>
+                    </div>
+                </div>
+
+                <!-- Social Studies Teachers -->
+                <div class="card teacher-card" data-subject="social">
+                    <div style="text-align: center; margin-bottom: 1rem;">
+                        <div style="width: 100px; height: 100px; border-radius: 50%; background: linear-gradient(135deg, var(--primary-color), var(--secondary-color)); margin: 0 auto; display: flex; align-items: center; justify-content: center; color: white; font-size: 2.5rem; font-weight: bold;">
+                            KS
+                        </div>
+                    </div>
+                    <h3 style="text-align: center; margin-bottom: 0.5rem;">Karim Said</h3>
+                    <p style="text-align: center; color: var(--accent-color); font-weight: 600; margin-bottom: 1rem;">🌍 <span data-translate="subject.social">Social Studies</span></p>
+                    <p style="color: var(--text-secondary); margin-bottom: 1rem;" data-translate="teachers.karimDesc">History and geography expert bringing world cultures and civilizations to life through engaging lessons.</p>
+                    <div style="background: var(--light-bg); padding: 1rem; border-radius: 5px; margin-bottom: 1rem;">
+                        <p style="margin: 0.25rem 0;"><strong data-translate="teachers.education">Education:</strong> M.A. History</p>
+                        <p style="margin: 0.25rem 0;"><strong data-translate="teachers.experience">Experience:</strong> 13 <span data-translate="teachers.years">years</span></p>
+                        <p style="margin: 0.25rem 0;"><strong data-translate="teachers.students">Students:</strong> 390+</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Call to Action -->
+            <div style="background: var(--light-bg); padding: 3rem; border-radius: 8px; text-align: center; margin-top: 3rem;">
+                <h2 data-translate="teachers.learnFromBest">Learn from the Best</h2>
+                <p style="font-size: 1.1rem; margin: 1.5rem 0;" data-translate="teachers.learnFromBestText">Our teachers are committed to your academic success. Join thousands of students learning from expert educators.</p>
+                <a href="login.html" class="btn btn-primary" style="padding: 1rem 2rem;" data-translate="teachers.startLearningToday">Start Learning Today</a>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-links">
+                <a href="about.html" data-translate="nav.about">About Us</a>
+                <a href="privacy-policy.html" data-translate="footer.privacyPolicy">Privacy Policy</a>
+                <a href="terms.html" data-translate="footer.terms">Terms & Conditions</a>
+                <a href="refund-policy.html" data-translate="footer.refundPolicy">Refund Policy</a>
+                <a href="contact.html" data-translate="footer.contact">Contact</a>
+            </div>
+            <div class="footer-copyright">
+                <p data-translate="footer.copyright">&copy; 2024 Elite Educational Center. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/auth.js"></script>
+    <script src="js/main.js"></script>
+    <script src="js/education-structure.js"></script>
+    <script src="js/language.js"></script>
+    <script src="js/theme.js"></script>
+    <script src="js/mobile-notice.js"></script>
+    <script>
+        window.addEventListener('DOMContentLoaded', function() {
+            const authLinks = document.getElementById('authLinks');
+            if (auth.isLoggedIn()) {
+                authLinks.innerHTML = `<a href="dashboard.html" class="btn btn-primary btn-sm" data-translate="nav.dashboard">Dashboard</a>`;
+            }
+            
+            const themeToggleNav = document.getElementById('themeToggleNav');
+            if (themeToggleNav) {
+                themeToggleNav.addEventListener('click', function() {
+                    const newTheme = ThemeManager.toggleTheme();
+                    updateThemeButton(newTheme);
+                });
+                updateThemeButton(ThemeManager.getTheme());
+            }
+        });
+        
+        function updateThemeButton(theme) {
+            const icon = document.getElementById('themeIcon');
+            const text = document.getElementById('themeText');
+            if (theme === 'dark') {
+                icon.textContent = '☀️';
+                text.textContent = 'Light';
+            } else {
+                icon.textContent = '🌙';
+                text.textContent = 'Dark';
+            }
+        }
+
+        function filterTeachers() {
+            const filter = document.getElementById('subjectFilter').value;
+            const teachers = document.querySelectorAll('.teacher-card');
+            
+            teachers.forEach(teacher => {
+                if (filter === '' || teacher.dataset.subject === filter) {
+                    teacher.style.display = 'block';
+                } else {
+                    teacher.style.display = 'none';
+                }
+            });
+        }
+    </script>
+</body>
+</html>

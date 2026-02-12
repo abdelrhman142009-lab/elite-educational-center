@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Desktop Design Test - Elite Educational Center</title>
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        .test-banner {
+            background: linear-gradient(135deg, #1e2a38 0%, #2d3e50 100%);
+            color: white;
+            padding: 2rem;
+            text-align: center;
+            margin-bottom: 2rem;
+            border-radius: 12px;
+        }
+        .test-info {
+            background: #f8f9fa;
+            padding: 1.5rem;
+            border-radius: 8px;
+            margin-bottom: 2rem;
+            border-left: 4px solid #e63946;
+        }
+        .test-info h3 {
+            margin-top: 0;
+            color: #1e2a38;
+        }
+        .test-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+        .test-card {
+            background: white;
+            padding: 1.5rem;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            text-align: center;
+        }
+        .test-card h4 {
+            color: #1e2a38;
+            margin-bottom: 0.5rem;
+        }
+        .status-good {
+            color: #28a745;
+            font-weight: bold;
+        }
+        .status-bad {
+            color: #dc3545;
+            font-weight: bold;
+        }
+        .screen-size {
+            font-size: 2rem;
+            font-weight: bold;
+            color: #e63946;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="test-banner">
+            <h1>🖥️ Desktop Design Test Page</h1>
+            <p>This page helps you verify the desktop design is working correctly</p>
+        </div>
+
+        <div class="test-info">
+            <h3>📋 What to Check:</h3>
+            <ul>
+                <li>✅ This page should look professional and clean on Desktop/Laptop</li>
+                <li>✅ Text should be readable and properly sized</li>
+                <li>✅ Cards should be in a grid layout (not stacked)</li>
+                <li>✅ No elements should look stretched or broken</li>
+                <li>❌ If anything looks wrong, press <strong>Ctrl+F5</strong> to hard refresh</li>
+            </ul>
+        </div>
+
+        <div class="test-card" style="margin-bottom: 2rem;">
+            <h3>Current Screen Size:</h3>
+            <div class="screen-size" id="screenSize">Loading...</div>
+            <p id="deviceType" style="font-size: 1.2rem; margin-top: 1rem;"></p>
+        </div>
+
+        <h2 style="text-align: center; margin-bottom: 2rem;">Sample Cards Grid</h2>
+        
+        <div class="test-grid">
+            <div class="test-card">
+                <h4>Card 1</h4>
+                <p>This is a sample card to test the grid layout on desktop.</p>
+            </div>
+            <div class="test-card">
+                <h4>Card 2</h4>
+                <p>On desktop, these cards should appear side by side.</p>
+            </div>
+            <div class="test-card">
+                <h4>Card 3</h4>
+                <p>If they're stacked vertically, there's a cache issue.</p>
+            </div>
+            <div class="test-card">
+                <h4>Card 4</h4>
+                <p>Press Ctrl+F5 to force refresh and clear cache.</p>
+            </div>
+        </div>
+
+        <div class="test-info">
+            <h3>🔍 Troubleshooting:</h3>
+            <p><strong>If the design looks bad:</strong></p>
+            <ol>
+                <li>Press <strong>Ctrl + Shift + Delete</strong> to open Clear Browsing Data</li>
+                <li>Select "Cached images and files"</li>
+                <li>Select "All time"</li>
+                <li>Click "Clear data"</li>
+                <li>Close and reopen your browser</li>
+                <li>Open this page again</li>
+            </ol>
+            <p><strong>Or try:</strong></p>
+            <ul>
+                <li>Open in Incognito/Private window (<strong>Ctrl + Shift + N</strong>)</li>
+                <li>Try a different browser</li>
+                <li>Check the full guide: <a href="CACHE-FIX-GUIDE.md">CACHE-FIX-GUIDE.md</a></li>
+            </ul>
+        </div>
+
+        <div style="text-align: center; margin-top: 3rem; padding: 2rem; background: #f8f9fa; border-radius: 8px;">
+            <h3>✅ If everything looks good here:</h3>
+            <p style="font-size: 1.1rem;">The desktop design is working correctly!</p>
+            <p>You can now test the actual platform pages:</p>
+            <a href="index.html" class="btn btn-primary" style="margin: 0.5rem;">Go to Home Page</a>
+            <a href="dashboard.html" class="btn btn-secondary" style="margin: 0.5rem;">Go to Dashboard</a>
+        </div>
+    </div>
+
+    <script>
+        function updateScreenInfo() {
+            const width = window.innerWidth;
+            const screenSizeEl = document.getElementById('screenSize');
+            const deviceTypeEl = document.getElementById('deviceType');
+            
+            screenSizeEl.textContent = width + 'px';
+            
+            let deviceType = '';
+            let statusClass = '';
+            
+            if (width > 1024) {
+                deviceType = '🖥️ Desktop/Laptop';
+                statusClass = 'status-good';
+            } else if (width > 768) {
+                deviceType = '💻 Tablet (Landscape)';
+                statusClass = 'status-good';
+            } else if (width > 480) {
+                deviceType = '📱 Tablet (Portrait) / Large Phone';
+                statusClass = 'status-bad';
+            } else {
+                deviceType = '📱 Mobile Phone';
+                statusClass = 'status-bad';
+            }
+            
+            deviceTypeEl.textContent = deviceType;
+            deviceTypeEl.className = statusClass;
+        }
+        
+        updateScreenInfo();
+        window.addEventListener('resize', updateScreenInfo);
+        
+        // Check if responsive.css is loaded (it shouldn't be!)
+        window.addEventListener('load', function() {
+            const stylesheets = document.styleSheets;
+            let responsiveCssFound = false;
+            
+            for (let i = 0; i < stylesheets.length; i++) {
+                if (stylesheets[i].href && stylesheets[i].href.includes('responsive.css')) {
+                    responsiveCssFound = true;
+                    break;
+                }
+            }
+            
+            if (responsiveCssFound) {
+                alert('⚠️ WARNING: responsive.css is still being loaded! Please clear your browser cache and refresh.');
+            }
+        });
+    </script>
+</body>
+</html>

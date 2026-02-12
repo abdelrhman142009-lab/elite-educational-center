@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title data-translate="studentLive.title">Live Classes - Elite Educational Center</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <header>
+        <div class="navbar">
+            <div style="display: flex; align-items: center; gap: 1rem;">
+                <img src="img/logo.png" alt="Elite Educational Center Logo" class="site-logo">
+                <div class="logo">Elite <span>Educational Center</span></div>
+            </div>
+            <nav>
+                <a href="dashboard.html" data-translate="nav.dashboard">Dashboard</a>
+                <a href="subjects.html" data-translate="nav.subjects">Subjects</a>
+                <a href="student-live.html" data-translate="nav.liveClasses">Live Classes</a>
+                <a href="exams.html" data-translate="nav.exams">Exams</a>
+                <a href="support-tickets.html" data-translate="nav.support">Support</a>
+            </nav>
+            <div class="navbar-controls">
+                <button id="languageToggle" class="language-toggle">ع</button>
+                <button id="themeToggleNav" class="theme-toggle-btn">
+                    <span id="themeIcon">🌙</span>
+                </button>
+                <div class="user-menu">
+                    <span class="user-name" id="userName">Student</span>
+                    <button class="btn-logout" onclick="auth.logout()" data-translate="nav.logout">Logout</button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <div id="alertContainer"></div>
+
+    <main class="content">
+        <div class="container">
+            <h1 data-translate="studentLive.title">Live Classes</h1>
+            <p class="text-muted" style="margin-bottom: 2rem;" data-translate="studentLive.subtitle">Join live classes for your subjects</p>
+
+            <div class="tabs-container">
+                <div class="tabs-nav">
+                    <button class="tab-btn active" onclick="switchTab('upcoming')" data-translate="studentLive.upcoming">Upcoming</button>
+                    <button class="tab-btn" onclick="switchTab('live')" data-translate="studentLive.liveNow">Live Now</button>
+                    <button class="tab-btn" onclick="switchTab('ended')" data-translate="studentLive.ended">Ended</button>
+                </div>
+
+                <div id="liveClassesContent" style="margin-top: 2rem;"></div>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <div class="footer-content">
+            <div class="footer-links">
+                <a href="privacy-policy.html" data-translate="footer.privacyPolicy">Privacy Policy</a>
+                <a href="terms.html" data-translate="footer.terms">Terms & Conditions</a>
+                <a href="contact.html" data-translate="nav.contact">Contact</a>
+            </div>
+            <div class="footer-copyright">
+                <p data-translate="footer.copyright">&copy; 2024 Elite Educational Center. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/auth.js"></script>
+    <script src="js/rbac.js"></script>
+    <script src="js/route-protection.js"></script>
+    <script src="js/main.js"></script>
+    <script src="js/education-structure.js"></script>
+    <script src="js/language.js"></script>
+    <script src="js/theme.js"></script>
+    <script src="js/mobile-notice.js"></script>
+    <script src="js/student.js"></script>
+    <script>
+        window.addEventListener('DOMContentLoaded', function() {
+            const themeToggleNav = document.getElementById('themeToggleNav');
+            if (themeToggleNav) {
+                themeToggleNav.addEventListener('click', function() {
+                    const newTheme = ThemeManager.toggleTheme();
+                    updateThemeButton(newTheme);
+                });
+                updateThemeButton(ThemeManager.getTheme());
+            }
+            
+            StudentSystem.init();
+            loadLiveClasses('upcoming');
+        });
+        
+        function updateThemeButton(theme) {
+            const icon = document.getElementById('themeIcon');
+            if (icon) {
+                icon.textContent = theme === 'dark' ? '☀️' : '🌙';
+            }
+        }
+
+        function switchTab(filter) {
+            document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active'));
+            event.target.classList.add('active');
+            loadLiveClasses(filter);
+        }
+
+        function loadLiveClasses(filter) {
+            const classes = StudentSystem.getAvailableLiveClasses();
+            const filtered = classes.filter(c => c.status === filter);
+            const container = document.getElementById('liveClassesContent');
+            
+            if (filtered.length === 0) {
+                container.innerHTML = '<p class="text-muted" data-translate="studentLive.noClasses">No classes available</p>';
+                if (typeof LanguageManager !== 'undefined') {
+                    LanguageManager.updateTranslatableElements();
+                }
+                return;
+            }
+
+            let html = '<div class="dashboard-grid">';
+            filtered.forEach(cls => {
+                const timeUntil = getTimeUntil(cls.date, cls.time);
+                const isJoined = cls.attendees && cls.attendees.includes(StudentSystem.currentStudent.id);
+                
+                html += `
+                    <div class="card">
+                        <div class="card-body">
+                            ${cls.status === 'live' ? '<span class="badge badge-success" style="position: absolute; top: 1rem; right: 1rem;">🔴 LIVE</span>' : ''}
+                            <h3>${cls.title}</h3>
+                            <p><strong>${cls.subject}</strong></p>
+                            <p>👨‍🏫 ${cls.teacherName}</p>
+                            <p>📅 ${new Date(cls.date).toLocaleDateString()}</p>
+                            <p>⏰ ${cls.time}</p>
+                            <p>⏱️ ${cls.duration} min</p>
+                            ${cls.status === 'upcoming' ? `<p class="text-primary"><strong>${timeUntil}</strong></p>` : ''}
+                            <div style="margin-top: 1rem;">
+                                ${cls.status === 'live' ? `
+                                    <button class="btn btn-success" onclick="joinClass(${cls.id})">
+                                        <span data-translate="studentLive.joinNow">Join Now</span>
+                                    </button>
+                                ` : ''}
+                                ${cls.status === 'upcoming' ? `
+                                    <button class="btn btn-primary" onclick="remindMe(${cls.id})" ${isJoined ? 'disabled' : ''}>
+                                        <span data-translate="studentLive.remindMe">${isJoined ? 'Registered ✓' : 'Remind Me'}</span>
+                                    </button>
+                                ` : ''}
+                                ${cls.status === 'ended' && cls.recordingUrl ? `
+                                    <button class="btn btn-secondary" onclick="watchRecording('${cls.recordingUrl}')">
+                                        <span data-translate="studentLive.watchRecording">Watch Recording</span>
+                                    </button>
+                                ` : ''}
+                            </div>
+                        </div>
+                    </div>
+                `;
+            });
+            html += '</div>';
+            
+            container.innerHTML = html;
+            if (typeof LanguageManager !== 'undefined') {
+                LanguageManager.updateTranslatableElements();
+            }
+        }
+
+        function getTimeUntil(date, time) {
+            const classDateTime = new Date(`${date}T${time}`);
+            const now = new Date();
+            const diff = classDateTime - now;
+            
+            if (diff < 0) return 'Starting soon...';
+            
+            const hours = Math.floor(diff / (1000 * 60 * 60));
+            const minutes = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+            
+            if (hours > 24) {
+                const days = Math.floor(hours / 24);
+                return `Starts in ${days} day${days > 1 ? 's' : ''}`;
+            }
+            
+            if (hours > 0) {
+                return `Starts in ${hours}h ${minutes}m`;
+            }
+            
+            return `Starts in ${minutes} minutes`;
+        }
+
+        function joinClass(classId) {
+            const result = StudentSystem.joinLiveClass(classId);
+            if (result.success) {
+                showAlert('Joining live class...', 'success');
+                // هنا يمكن فتح نافذة الحصة المباشرة
+                setTimeout(() => {
+                    window.open(`live-session.html?class=${classId}`, '_blank');
+                }, 1000);
+            } else {
+                showAlert(result.message, 'error');
+            }
+        }
+
+        function remindMe(classId) {
+            const result = StudentSystem.joinLiveClass(classId);
+            if (result.success) {
+                showAlert('You will be reminded before the class starts!', 'success');
+                loadLiveClasses('upcoming');
+            } else {
+                showAlert(result.message, 'error');
+            }
+        }
+
+        function watchRecording(url) {
+            window.open(url, '_blank');
+        }
+
+        protectPage(['student']);
+        updateHeaderUser();
+    </script>
+</body>
+</html>

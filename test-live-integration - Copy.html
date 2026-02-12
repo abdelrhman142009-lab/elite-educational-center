@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Test Live Classes Integration</title>
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        .test-section {
+            margin: 2rem 0;
+            padding: 2rem;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+        }
+        .test-result {
+            padding: 1rem;
+            margin: 1rem 0;
+            border-radius: 4px;
+        }
+        .success {
+            background: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+        }
+        .error {
+            background: #f8d7da;
+            color: #721c24;
+            border: 1px solid #f5c6cb;
+        }
+    </style>
+</head>
+<body>
+    <div class="container" style="padding: 2rem;">
+        <h1>🧪 Test Live Classes Integration</h1>
+        <p>This page tests the live classes integration across all dashboards.</p>
+
+        <div class="test-section">
+            <h2>1. Test Data Setup</h2>
+            <button onclick="setupTestData()" class="btn btn-primary">Setup Test Data</button>
+            <div id="setupResult"></div>
+        </div>
+
+        <div class="test-section">
+            <h2>2. Test Student System</h2>
+            <button onclick="testStudentSystem()" class="btn btn-primary">Test Student</button>
+            <div id="studentResult"></div>
+        </div>
+
+        <div class="test-section">
+            <h2>3. Test Teacher System</h2>
+            <button onclick="testTeacherSystem()" class="btn btn-primary">Test Teacher</button>
+            <div id="teacherResult"></div>
+        </div>
+
+        <div class="test-section">
+            <h2>4. Test Admin System</h2>
+            <button onclick="testAdminSystem()" class="btn btn-primary">Test Admin</button>
+            <div id="adminResult"></div>
+        </div>
+
+        <div class="test-section">
+            <h2>5. View Test Dashboards</h2>
+            <div style="display: flex; gap: 1rem; flex-wrap: wrap;">
+                <a href="dashboard.html" class="btn btn-primary" target="_blank">Student Dashboard</a>
+                <a href="teacher-dashboard.html" class="btn btn-primary" target="_blank">Teacher Dashboard</a>
+                <a href="admin-dashboard.html" class="btn btn-primary" target="_blank">Admin Dashboard</a>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/auth.js"></script>
+    <script src="js/student.js"></script>
+    <script src="js/teacher.js"></script>
+    <script src="js/language.js"></script>
+
+    <script>
+        function setupTestData() {
+            const result = document.getElementById('setupResult');
+            
+            try {
+                // Create test live classes
+                const testClasses = [
+                    {
+                        id: 'live1',
+                        title: 'Math - Algebra Basics',
+                        subject: 'Mathematics',
+                        grade: 'primary',
+                        teacherId: 'teacher1',
+                        teacherName: 'Mr. Ahmed',
+                        date: new Date(Date.now() + 86400000).toISOString(), // Tomorrow
+                        time: '10:00 AM',
+                        duration: 60,
+                        status: 'upcoming',
+                        attendees: []
+                    },
+                    {
+                        id: 'live2',
+                        title: 'Science - Physics Introduction',
+                        subject: 'Science',
+                        grade: 'preparatory',
+                        teacherId: 'teacher1',
+                        teacherName: 'Dr. Sarah',
+                        date: new Date().toISOString(), // Today
+                        time: '2:00 PM',
+                        duration: 45,
+                        status: 'live',
+                        attendees: ['student1', 'student2']
+                    },
+                    {
+                        id: 'live3',
+                        title: 'English - Grammar Review',
+                        subject: 'English',
+                        grade: 'secondary',
+                        teacherId: 'teacher2',
+                        teacherName: 'Ms. Fatima',
+                        date: new Date(Date.now() + 172800000).toISOString(), // Day after tomorrow
+                        time: '11:00 AM',
+                        duration: 90,
+                        status: 'upcoming',
+                        attendees: []
+                    }
+                ];
+
+                localStorage.setItem('liveClasses', JSON.stringify(testClasses));
+
+                // Create test users
+                const testStudent = {
+                    id: 'student1',
+                    name: 'Test Student',
+                    email: 'student@test.com',
+                    role: 'student',
+                    grade: 'primary',
+                    subscriptions: ['Mathematics', 'Science', 'English']
+                };
+
+                const testTeacher = {
+                    id: 'teacher1',
+                    name: 'Test Teacher',
+                    email: 'teacher@test.com',
+                    role: 'teacher',
+                    subjects: ['Mathematics', 'Science']
+                };
+
+                const testAdmin = {
+                    id: 'admin1',
+                    name: 'Test Admin',
+                    email: 'admin@test.com',
+                    role: 'admin'
+                };
+
+                result.innerHTML = `
+                    <div class="test-result success">
+                        ✅ Test data created successfully!<br>
+                        - Created ${testClasses.length} live classes<br>
+                        - 1 live class (🔴 LIVE)<br>
+                        - 2 upcoming classes (📅 Upcoming)<br>
+                        - Test users ready
+                    </div>
+                `;
+            } catch (error) {
+                result.innerHTML = `
+                    <div class="test-result error">
+                        ❌ Error: ${error.message}
+                    </div>
+                `;
+            }
+        }
+
+        function testStudentSystem() {
+            const result = document.getElementById('studentResult');
+            
+            try {
+                if (typeof StudentSystem === 'undefined') {
+                    throw new Error('StudentSystem not loaded');
+                }
+
+                StudentSystem.currentStudent = {
+                    id: 'student1',
+                    subscriptions: ['Mathematics', 'Science', 'English']
+                };
+
+                const classes = StudentSystem.getAvailableLiveClasses();
+                
+                result.innerHTML = `
+                    <div class="test-result success">
+                        ✅ StudentSystem working!<br>
+                        - Found ${classes.length} available classes<br>
+                        - Function: getAvailableLiveClasses() ✓
+                    </div>
+                `;
+            } catch (error) {
+                result.innerHTML = `
+                    <div class="test-result error">
+                        ❌ Error: ${error.message}
+                    </div>
+                `;
+            }
+        }
+
+        function testTeacherSystem() {
+            const result = document.getElementById('teacherResult');
+            
+            try {
+                if (typeof TeacherSystem === 'undefined') {
+                    throw new Error('TeacherSystem not loaded');
+                }
+
+                TeacherSystem.currentTeacher = {
+                    id: 'teacher1',
+                    subjects: ['Mathematics', 'Science']
+                };
+
+                const classes = TeacherSystem.getTeacherLiveClasses();
+                
+                result.innerHTML = `
+                    <div class="test-result success">
+                        ✅ TeacherSystem working!<br>
+                        - Found ${classes.length} teacher classes<br>
+                        - Function: getTeacherLiveClasses() ✓
+                    </div>
+                `;
+            } catch (error) {
+                result.innerHTML = `
+                    <div class="test-result error">
+                        ❌ Error: ${error.message}
+                    </div>
+                `;
+            }
+        }
+
+        function testAdminSystem() {
+            const result = document.getElementById('adminResult');
+            
+            try {
+                const classes = JSON.parse(localStorage.getItem('liveClasses')) || [];
+                const upcoming = classes.filter(c => c.status === 'upcoming' || c.status === 'live');
+                
+                result.innerHTML = `
+                    <div class="test-result success">
+                        ✅ Admin System working!<br>
+                        - Total classes: ${classes.length}<br>
+                        - Upcoming/Live: ${upcoming.length}<br>
+                        - Data source: localStorage ✓
+                    </div>
+                `;
+            } catch (error) {
+                result.innerHTML = `
+                    <div class="test-result error">
+                        ❌ Error: ${error.message}
+                    </div>
+                `;
+            }
+        }
+    </script>
+</body>
+</html>

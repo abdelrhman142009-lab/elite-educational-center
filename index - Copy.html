@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Elite Educational Center - Professional Educational Platform</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <header>
+        <div class="navbar">
+            <div style="display: flex; align-items: center; gap: 1rem;">
+                <img src="img/logo.png" alt="Elite Educational Center Logo" class="site-logo">
+                <div class="logo">Elite <span>Educational Center</span></div>
+            </div>
+            <nav>
+                <a href="index.html" data-translate="nav.home">Home</a>
+                <a href="#features" data-translate="nav.features">Features</a>
+                <a href="contact.html" data-translate="nav.contact">Contact</a>
+            </nav>
+            <div class="navbar-controls">
+                <a href="login.html" class="btn btn-primary btn-sm" data-translate="nav.login">Login</a>
+                <button id="languageToggle" class="language-toggle">ع</button>
+                <button id="themeToggleNav" class="theme-toggle-btn">
+                    <span id="themeIcon">🌙</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <h1 data-translate="home.hero.title">Welcome to Elite Educational Center</h1>
+            <p class="hero-subtitle" data-translate="home.hero.subtitle">Your Premier Destination for Online Education</p>
+            <p class="hero-description" data-translate="home.hero.description">Access hundreds of courses, expert instructors, and interactive learning tools</p>
+            <div class="hero-buttons">
+                <a href="login.html" class="btn btn-primary btn-lg" data-translate="home.hero.getStarted">Get Started</a>
+                <a href="#features" class="btn btn-outline btn-lg" data-translate="home.hero.learnMore">Learn More</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section id="features" class="content">
+        <div class="container">
+            <h2 class="section-title" style="text-align: center; margin-bottom: 3rem;" data-translate="home.features.title">Why Choose Elite Center?</h2>
+            
+            <div class="row">
+                <div class="card feature-card">
+                    <div class="card-header">
+                        <h3>📚 <span data-translate="home.features.curriculum">Comprehensive Curriculum</span></h3>
+                    </div>
+                    <div class="card-body">
+                        <p data-translate="home.features.curriculumDesc">Access our extensive collection of courses covering Primary, Preparatory, Secondary, and Foundation levels.</p>
+                    </div>
+                </div>
+
+                <div class="card feature-card">
+                    <div class="card-header">
+                        <h3>🎥 <span data-translate="home.features.videos">High-Quality Videos</span></h3>
+                    </div>
+                    <div class="card-body">
+                        <p data-translate="home.features.videosDesc">Learn from professionally produced video lessons by expert educators with clear explanations and examples.</p>
+                    </div>
+                </div>
+
+                <div class="card feature-card">
+                    <div class="card-header">
+                        <h3>📝 <span data-translate="home.features.exams">Interactive Exams</span></h3>
+                    </div>
+                    <div class="card-body">
+                        <p data-translate="home.features.examsDesc">Test your knowledge with auto-graded exams featuring immediate feedback and detailed answer explanations.</p>
+                    </div>
+                </div>
+
+                <div class="card feature-card">
+                    <div class="card-header">
+                        <h3>🏆 <span data-translate="home.features.instructors">Expert Instructors</span></h3>
+                    </div>
+                    <div class="card-body">
+                        <p data-translate="home.features.instructorsDesc">Learn from experienced teachers who are passionate about education and dedicated to student success.</p>
+                    </div>
+                </div>
+
+                <div class="card feature-card">
+                    <div class="card-header">
+                        <h3>💰 <span data-translate="home.features.subscriptions">Flexible Subscriptions</span></h3>
+                    </div>
+                    <div class="card-body">
+                        <p data-translate="home.features.subscriptionsDesc">Subscribe to your entire grade with affordable monthly plans. Access all subjects in your level.</p>
+                    </div>
+                </div>
+
+                <div class="card feature-card">
+                    <div class="card-header">
+                        <h3>📊 <span data-translate="home.features.tracking">Progress Tracking</span></h3>
+                    </div>
+                    <div class="card-body">
+                        <p data-translate="home.features.trackingDesc">Monitor your learning progress with detailed statistics, exam results, and performance analytics.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Subjects Section -->
+            <div class="subjects-showcase">
+                <h2 class="section-title" style="text-align: center; margin-bottom: 2rem;" data-translate="home.subjects.title">Our Subjects</h2>
+                <div class="subjects-grid">
+                    <div class="subject-box">
+                        <span class="subject-icon">📐</span>
+                        <span class="subject-name-text" data-translate="subject.math">Mathematics</span>
+                    </div>
+                    <div class="subject-box">
+                        <span class="subject-icon">📚</span>
+                        <span class="subject-name-text" data-translate="subject.english">English Language</span>
+                    </div>
+                    <div class="subject-box">
+                        <span class="subject-icon">🔬</span>
+                        <span class="subject-name-text" data-translate="subject.science">Science</span>
+                    </div>
+                    <div class="subject-box">
+                        <span class="subject-icon">📜</span>
+                        <span class="subject-name-text" data-translate="subject.history">History</span>
+                    </div>
+                    <div class="subject-box">
+                        <span class="subject-icon">✍️</span>
+                        <span class="subject-name-text" data-translate="subject.arabic">Arabic Language</span>
+                    </div>
+                    <div class="subject-box">
+                        <span class="subject-icon">💻</span>
+                        <span class="subject-name-text" data-translate="subject.computer">Computer Science</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- CTA Section -->
+            <div class="cta-section">
+                <h2 class="cta-title" data-translate="home.cta.title">Ready to Start Learning?</h2>
+                <p class="cta-subtitle" data-translate="home.cta.subtitle">Join thousands of students who are already advancing their education with Elite Center</p>
+                <a href="login.html" class="btn btn-primary btn-lg" data-translate="home.cta.button">
+                    Create Your Account Today
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-links">
+                <a href="about.html" data-translate="nav.about">About Us</a>
+                <a href="courses.html" data-translate="nav.courses">Courses</a>
+                <a href="teachers.html" data-translate="nav.teachers">Teachers</a>
+                <a href="privacy-policy.html" data-translate="footer.privacyPolicy">Privacy Policy</a>
+                <a href="terms.html" data-translate="footer.terms">Terms & Conditions</a>
+                <a href="contact.html" data-translate="nav.contact">Contact</a>
+            </div>
+            <div class="footer-copyright">
+                <p data-translate="footer.copyright">&copy; 2024 Elite Educational Center. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/auth.js"></script>
+    <script src="js/main.js"></script>
+    <script src="js/education-structure.js"></script>
+    <script src="js/language.js"></script>
+    <script src="js/theme.js"></script>
+    <script src="js/mobile-notice.js"></script>
+    <script>
+        // Update UI based on login status
+        window.addEventListener('DOMContentLoaded', function() {
+            // Update login button if user is logged in
+            if (auth.isLoggedIn()) {
+                const loginBtn = document.querySelector('a[href="login.html"]');
+                if (loginBtn) {
+                    loginBtn.href = 'dashboard.html';
+                    loginBtn.textContent = 'Dashboard';
+                    loginBtn.setAttribute('data-translate', 'nav.dashboard');
+                }
+            }
+            
+            // Setup theme toggle in navbar
+            const themeToggleNav = document.getElementById('themeToggleNav');
+            if (themeToggleNav) {
+                themeToggleNav.addEventListener('click', function() {
+                    const newTheme = ThemeManager.toggleTheme();
+                    updateThemeButton(newTheme);
+                });
+                updateThemeButton(ThemeManager.getTheme());
+            }
+        });
+        
+        function updateThemeButton(theme) {
+            const icon = document.getElementById('themeIcon');
+            if (icon) {
+                icon.textContent = theme === 'dark' ? '☀️' : '🌙';
+            }
+        }
+    </script>
+</body>
+</html>

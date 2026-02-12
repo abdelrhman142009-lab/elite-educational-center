@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title data-translate="adminDash.title">Admin Dashboard - Elite Educational Center</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <header>
+        <div class="navbar">
+            <div style="display: flex; align-items: center; gap: 1rem;">
+                <img src="img/logo.png" alt="Elite Educational Center Logo" class="site-logo">
+                <div class="logo">Elite <span>Educational Center</span></div>
+            </div>
+            <nav>
+                <a href="admin-dashboard.html" data-translate="adminDash.dashboard">Dashboard</a>
+                <a href="admin-approvals.html" data-translate="adminDash.approvals">Approvals</a>
+                <a href="live-classes.html" data-translate="nav.liveClasses">Live Classes</a>
+                <a href="admin-users.html" data-translate="adminDash.users">Users</a>
+                <a href="admin-revenue.html" data-translate="adminDash.revenue">Revenue</a>
+                <a href="admin-support.html" data-translate="adminDash.support">Support</a>
+            </nav>
+            <div class="navbar-controls">
+                <button id="languageToggle" class="language-toggle">ع</button>
+                <button id="themeToggleNav" class="theme-toggle-btn">
+                    <span id="themeIcon">🌙</span>
+                </button>
+                <div class="user-menu">
+                    <span class="user-name" id="userName">Admin</span>
+                    <button class="btn-logout" onclick="auth.logout()" data-translate="nav.logout">Logout</button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Alert Container -->
+    <div id="alertContainer"></div>
+
+    <!-- Main Content -->
+    <main class="content">
+        <div class="container">
+            <h1 class="page-title" data-translate="adminDash.title">Admin Dashboard</h1>
+            <p class="text-muted" style="margin-bottom: 3rem;" data-translate="adminDash.subtitle">Complete platform overview and management</p>
+
+            <!-- Quick Stats -->
+            <div class="dashboard-grid" id="quickStats">
+                <!-- Stats will be loaded here -->
+            </div>
+
+            <!-- Tabs Navigation -->
+            <div class="tabs-container" style="margin-top: 3rem;">
+                <div class="tabs-nav">
+                    <button class="tab-btn active" onclick="switchTab('overview')" data-translate="adminDash.overview">Overview</button>
+                    <button class="tab-btn" onclick="switchTab('students')" data-translate="adminDash.students">Students</button>
+                    <button class="tab-btn" onclick="switchTab('teachers')" data-translate="adminDash.teachers">Teachers</button>
+                    <button class="tab-btn" onclick="switchTab('subjects')" data-translate="adminDash.subjects">Subjects</button>
+                    <button class="tab-btn" onclick="switchTab('revenue')" data-translate="adminDash.revenue">Revenue</button>
+                    <button class="tab-btn" onclick="switchTab('support')" data-translate="adminDash.support">Support</button>
+                    <button class="tab-btn" onclick="switchTab('super-admin')" data-translate="adminDash.contactSuperAdmin">Contact Super Admin</button>
+                </div>
+
+                <!-- Overview Tab -->
+                <div id="tab-overview" class="tab-content active">
+                    <div class="row">
+                        <div class="card">
+                            <div class="card-header">
+                                <h3><span>📊</span> <span data-translate="adminDash.platformStatistics">Platform Statistics</span></h3>
+                            </div>
+                            <div class="card-body" id="platformStats">
+                                <!-- Platform stats -->
+                            </div>
+                        </div>
+
+                        <div class="card">
+                            <div class="card-header">
+                                <h3><span>📈</span> <span data-translate="adminDash.recentActivity">Recent Activity</span></h3>
+                            </div>
+                            <div class="card-body" id="recentActivity">
+                                <!-- Recent activity -->
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Live Classes Section -->
+                    <div style="margin-top: 2rem;">
+                        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem;">
+                            <h3><span>🎥</span> <span data-translate="adminLive.title">Live Classes Management</span></h3>
+                            <a href="admin-live.html" class="btn btn-primary btn-sm" data-translate="dashboard.viewAll">View All</a>
+                        </div>
+                        <div id="adminLiveClasses" class="dashboard-grid">
+                            <p class="text-muted" data-translate="common.loading">Loading...</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Students Tab -->
+                <div id="tab-students" class="tab-content">
+                    <div class="card">
+                        <div class="card-header">
+                            <h3><span>👥</span> <span data-translate="adminDash.allStudents">All Students</span></h3>
+                            <input type="text" id="searchStudents" data-translate-placeholder="adminDash.searchStudents" placeholder="Search students..." style="max-width: 300px;">
+                        </div>
+                        <div class="card-body">
+                            <div id="studentsTable"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Teachers Tab -->
+                <div id="tab-teachers" class="tab-content">
+                    <div class="card">
+                        <div class="card-header">
+                            <h3><span>👨‍🏫</span> <span data-translate="adminDash.allTeachers">All Teachers</span></h3>
+                            <input type="text" id="searchTeachers" data-translate-placeholder="adminDash.searchTeachers" placeholder="Search teachers..." style="max-width: 300px;">
+                        </div>
+                        <div class="card-body">
+                            <div id="teachersTable"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Subjects Tab -->
+                <div id="tab-subjects" class="tab-content">
+                    <div class="card">
+                        <div class="card-header">
+                            <h3><span>📚</span> <span data-translate="adminDash.subjectsOverview">Subjects Overview</span></h3>
+                        </div>
+                        <div class="card-body">
+                            <div id="subjectsOverview"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Revenue Tab -->
+                <div id="tab-revenue" class="tab-content">
+                    <div class="card">
+                        <div class="card-header">
+                            <h3><span>💰</span> <span data-translate="adminDash.revenueSubscriptions">Revenue & Subscriptions</span></h3>
+                        </div>
+                        <div class="card-body">
+                            <div id="revenueOverview"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Support Tab -->
+                <div id="tab-support" class="tab-content">
+                    <div class="card">
+                        <div class="card-header">
+                            <h3><span>💬</span> <span data-translate="adminDash.supportTickets">Support Tickets</span></h3>
+                            <select id="ticketFilter" onchange="filterTickets()">
+                                <option value="all" data-translate="adminDash.allTickets">All Tickets</option>
+                                <option value="open" data-translate="adminDash.open">Open</option>
+                                <option value="in-progress" data-translate="adminDash.inProgress">In Progress</option>
+                                <option value="resolved" data-translate="adminDash.resolved">Resolved</option>
+                                <option value="escalated" data-translate="adminDash.escalated">Escalated to Super Admin</option>
+                            </select>
+                        </div>
+                        <div class="card-body">
+                            <div id="supportTickets"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Super Admin Contact Tab -->
+                <div id="tab-super-admin" class="tab-content">
+                    <div class="card">
+                        <div class="card-header">
+                            <h3><span>🚨</span> <span data-translate="adminDash.contactSuperAdminForm">Contact Super Admin</span></h3>
+                        </div>
+                        <div class="card-body">
+                            <p style="margin-bottom: 1.5rem;" data-translate="adminDash.escalateIssue">Use this form to escalate critical issues or request assistance from Super Admin.</p>
+                            <form id="superAdminForm">
+                                <div class="form-group">
+                                    <label for="issueType"><span data-translate="adminDash.issueType">Issue Type</span> *</label>
+                                    <select id="issueType" required>
+                                        <option value="" data-translate="adminDash.selectIssueType">Select issue type</option>
+                                        <option value="technical" data-translate="adminDash.technicalProblem">Technical Problem</option>
+                                        <option value="user-issue" data-translate="adminDash.userIssue">User Management Issue</option>
+                                        <option value="payment" data-translate="adminDash.paymentIssue">Payment/Revenue Issue</option>
+                                        <option value="security" data-translate="adminDash.securityConcern">Security Concern</option>
+                                        <option value="other" data-translate="adminDash.other">Other</option>
+                                    </select>
+                                </div>
+                                <div class="form-group">
+                                    <label for="issuePriority"><span data-translate="adminDash.priority">Priority</span> *</label>
+                                    <select id="issuePriority" required>
+                                        <option value="low" data-translate="adminDash.low">Low</option>
+                                        <option value="medium" data-translate="adminDash.medium">Medium</option>
+                                        <option value="high" data-translate="adminDash.high">High</option>
+                                        <option value="critical" data-translate="adminDash.critical">Critical</option>
+                                    </select>
+                                </div>
+                                <div class="form-group">
+                                    <label for="issueSubject"><span data-translate="adminDash.subject">Subject</span> *</label>
+                                    <input type="text" id="issueSubject" required data-translate-placeholder="adminDash.briefDescription" placeholder="Brief description of the issue">
+                                </div>
+                                <div class="form-group">
+                                    <label for="issueDescription"><span data-translate="adminDash.detailedDescription">Detailed Description</span> *</label>
+                                    <textarea id="issueDescription" rows="5" required data-translate-placeholder="adminDash.provideDetails" placeholder="Provide detailed information about the issue..."></textarea>
+                                </div>
+                                <button type="submit" class="btn btn-primary" data-translate="adminDash.sendToSuperAdmin">Send to Super Admin</button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-links">
+                <a href="privacy-policy.html" data-translate="footer.privacyPolicy">Privacy Policy</a>
+                <a href="terms.html" data-translate="footer.terms">Terms & Conditions</a>
+                <a href="contact.html" data-translate="nav.contact">Contact</a>
+            </div>
+            <div class="footer-copyright">
+                <p data-translate="footer.copyright">&copy; 2024 Elite Educational Center. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/auth.js"></script>
+    <script src="js/rbac.js"></script>
+    <script src="js/route-protection.js"></script>
+    <script src="js/main.js"></script>
+    <script src="js/education-structure.js"></script>
+    <script src="js/language.js"></script>
+    <script src="js/theme.js"></script>
+    <script src="js/mobile-notice.js"></script>
+    <script src="js/pending-banner.js"></script>
+    <script src="js/admin-dashboard.js"></script>
+    <script>
+        window.addEventListener('DOMContentLoaded', function() {
+            const themeToggleNav = document.getElementById('themeToggleNav');
+            if (themeToggleNav) {
+                themeToggleNav.addEventListener('click', function() {
+                    const newTheme = ThemeManager.toggleTheme();
+                    updateThemeButton(newTheme);
+                });
+                updateThemeButton(ThemeManager.getTheme());
+            }
+            
+            // Load admin live classes
+            loadAdminLiveClasses();
+        });
+        
+        function updateThemeButton(theme) {
+            const icon = document.getElementById('themeIcon');
+            if (icon) {
+                icon.textContent = theme === 'dark' ? '☀️' : '🌙';
+            }
+        }
+        
+        function loadAdminLiveClasses() {
+            const classes = JSON.parse(localStorage.getItem('liveClasses')) || [];
+            const upcoming = classes.filter(c => c.status === 'upcoming' || c.status === 'live')
+                .sort((a, b) => new Date(a.date) - new Date(b.date))
+                .slice(0, 3);
+            
+            const container = document.getElementById('adminLiveClasses');
+            if (!container) return;
+            
+            if (upcoming.length === 0) {
+                container.innerHTML = '<p class="text-muted" data-translate="adminLive.noClasses">No classes found</p>';
+                if (typeof LanguageManager !== 'undefined') {
+                    LanguageManager.updateTranslatableElements();
+                }
+                return;
+            }
+            
+            let html = '';
+            upcoming.forEach(cls => {
+                const statusBadge = cls.status === 'live' 
+                    ? '<span class="badge badge-success">🔴 LIVE</span>' 
+                    : '<span class="badge badge-info">📅 Upcoming</span>';
+                    
+                html += `
+                    <div class="card">
+                        <div class="card-body">
+                            ${statusBadge}
+                            <h3>${cls.title}</h3>
+                            <p><strong>${cls.subject}</strong></p>
+                            <p>👨‍🏫 ${cls.teacherName || 'Teacher'}</p>
+                            <p>📅 ${new Date(cls.date).toLocaleDateString()}</p>
+                            <p>⏰ ${cls.time}</p>
+                            <p>👥 ${cls.attendees ? cls.attendees.length : 0} <span data-translate="teacherLive.attendees">attendees</span></p>
+                            <a href="admin-live.html" class="btn btn-primary btn-sm">
+                                <span data-translate="dashboard.manage">Manage</span>
+                            </a>
+                        </div>
+                    </div>
+                `;
+            });
+            
+            container.innerHTML = html;
+            if (typeof LanguageManager !== 'undefined') {
+                LanguageManager.updateTranslatableElements();
+            }
+        }
+    </script>
+</body>
+</html>

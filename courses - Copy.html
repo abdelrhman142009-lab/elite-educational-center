@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title data-translate="nav.courses">Courses - Elite Educational Center</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <header>
+        <div class="navbar">
+            <div style="display: flex; align-items: center; gap: 1rem;">
+                <img src="img/logo.png" alt="Elite Educational Center Logo" class="site-logo">
+                <div class="logo">Elite <span>Educational Center</span></div>
+            </div>
+            <nav>
+                <a href="index.html" data-translate="nav.home">Home</a>
+                <a href="index.html#features" data-translate="nav.features">Features</a>
+                <a href="contact.html" data-translate="nav.contact">Contact</a>
+            </nav>
+            <div class="navbar-controls">
+                <a href="login.html" class="btn btn-primary btn-sm" data-translate="nav.login">Login</a>
+                <button id="languageToggle" class="language-toggle">ع</button>
+                <button id="themeToggleNav" class="theme-toggle-btn">
+                    <span id="themeIcon">🌙</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="content">
+        <div class="container">
+            <!-- Page Header -->
+            <div style="text-align: center; margin-bottom: 3rem;">
+                <h1 data-translate="courses.title">Our Courses</h1>
+                <p class="text-muted" style="font-size: 1.1rem;" data-translate="courses.subtitle">Explore our comprehensive curriculum across all academic levels</p>
+            </div>
+
+            <!-- Filter Section -->
+            <div class="card" style="margin-bottom: 2rem;">
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 1.5rem;">
+                    <div class="form-group" style="margin: 0;">
+                        <label for="levelFilter" data-translate="courses.educationLevel">Education Level</label>
+                        <select id="levelFilter" onchange="filterByLevel()">
+                            <option value="" data-translate="courses.allLevels">All Levels</option>
+                        </select>
+                    </div>
+                    <div class="form-group" style="margin: 0;">
+                        <label for="gradeFilter" data-translate="courses.grade">Grade</label>
+                        <select id="gradeFilter" onchange="filterByGrade()">
+                            <option value="" data-translate="courses.allGrades">All Grades</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Courses by Level -->
+            <div id="coursesContainer"></div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-links">
+                <a href="about.html" data-translate="nav.about">About Us</a>
+                <a href="privacy-policy.html" data-translate="footer.privacyPolicy">Privacy Policy</a>
+                <a href="terms.html" data-translate="footer.terms">Terms & Conditions</a>
+                <a href="refund-policy.html" data-translate="footer.refundPolicy">Refund Policy</a>
+                <a href="contact.html" data-translate="footer.contact">Contact</a>
+            </div>
+            <div class="footer-copyright">
+                <p data-translate="footer.copyright">&copy; 2024 Elite Educational Center. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/auth.js"></script>
+    <script src="js/main.js"></script>
+    <script src="js/education-structure.js"></script>
+    <script src="js/language.js"></script>
+    <script src="js/theme.js"></script>
+    <script src="js/mobile-notice.js"></script>
+    <script>
+        let selectedLevel = '';
+        let selectedGrade = '';
+
+        window.addEventListener('DOMContentLoaded', function() {
+            const authLinks = document.getElementById('authLinks');
+            if (auth.isLoggedIn()) {
+                authLinks.innerHTML = `<a href="dashboard.html" class="btn btn-primary btn-sm" data-translate="nav.dashboard">Dashboard</a>`;
+            }
+            
+            const themeToggleNav = document.getElementById('themeToggleNav');
+            if (themeToggleNav) {
+                themeToggleNav.addEventListener('click', function() {
+                    const newTheme = ThemeManager.toggleTheme();
+                    updateThemeButton(newTheme);
+                });
+                updateThemeButton(ThemeManager.getTheme());
+            }
+
+            initializeFilters();
+            displayCourses();
+        });
+        
+        function updateThemeButton(theme) {
+            const icon = document.getElementById('themeIcon');
+            const text = document.getElementById('themeText');
+            if (theme === 'dark') {
+                icon.textContent = '☀️';
+                text.textContent = 'Light';
+            } else {
+                icon.textContent = '🌙';
+                text.textContent = 'Dark';
+            }
+        }
+
+        function initializeFilters() {
+            const lang = LanguageManager.getCurrentLanguage();
+            const levelFilter = document.getElementById('levelFilter');
+            const levels = getAllEducationLevels();
+
+            levels.forEach(level => {
+                const option = document.createElement('option');
+                option.value = level.id;
+                option.textContent = level.name[lang];
+                levelFilter.appendChild(option);
+            });
+        }
+
+        function filterByLevel() {
+            const levelFilter = document.getElementById('levelFilter');
+            selectedLevel = levelFilter.value;
+            
+            const gradeFilter = document.getElementById('gradeFilter');
+            gradeFilter.innerHTML = '<option value="">All Grades</option>';
+            
+            if (selectedLevel) {
+                const lang = LanguageManager.getCurrentLanguage();
+                const grades = getGradesByLevel(selectedLevel);
+                grades.forEach(grade => {
+                    const option = document.createElement('option');
+                    option.value = grade.id;
+                    option.textContent = grade.name[lang];
+                    gradeFilter.appendChild(option);
+                });
+            }
+            
+            selectedGrade = '';
+            displayCourses();
+        }
+
+        function filterByGrade() {
+            const gradeFilter = document.getElementById('gradeFilter');
+            selectedGrade = gradeFilter.value;
+            displayCourses();
+        }
+
+        function displayCourses() {
+            const container = document.getElementById('coursesContainer');
+            const lang = LanguageManager.getCurrentLanguage();
+            let html = '';
+
+            if (selectedGrade) {
+                const grade = getGradeById(selectedGrade);
+                const subjects = getSubjectsByGrade(selectedGrade);
+                
+                html += `
+                    <div style="margin-bottom: 3rem;">
+                        <h2>${grade.name[lang]}</h2>
+                        <div class="row">
+                            ${subjects.map(subject => `
+                                <div class="card">
+                                    <div style="font-size: 3rem; text-align: center; margin-bottom: 1rem;">${subject.icon}</div>
+                                    <h3 style="text-align: center;">${subject.name[lang]}</h3>
+                                    <p style="text-align: center; color: var(--text-secondary); margin: 1rem 0;">
+                                        Comprehensive ${subject.name.en} curriculum
+                                    </p>
+                                    <div style="text-align: center; margin-top: 1rem;">
+                                        <a href="login.html" class="btn btn-primary btn-sm">Enroll Now</a>
+                                    </div>
+                                </div>
+                            `).join('')}
+                        </div>
+                    </div>
+                `;
+            } else if (selectedLevel) {
+                const grades = getGradesByLevel(selectedLevel);
+                const levelName = EDUCATION_STRUCTURE[selectedLevel].name[lang];
+                
+                html += `<h2 style="margin-bottom: 2rem;">${levelName}</h2>`;
+                
+                grades.forEach(grade => {
+                    const subjects = getSubjectsByGrade(grade.id);
+                    html += `
+                        <div style="margin-bottom: 3rem;">
+                            <h3 style="color: var(--primary-color); margin-bottom: 1.5rem;">${grade.name[lang]}</h3>
+                            <div class="row">
+                                ${subjects.map(subject => `
+                                    <div class="card">
+                                        <div style="font-size: 2.5rem; text-align: center; margin-bottom: 0.75rem;">${subject.icon}</div>
+                                        <h4 style="text-align: center; margin-bottom: 0.5rem;">${subject.name[lang]}</h4>
+                                        <div style="text-align: center; margin-top: 1rem;">
+                                            <a href="login.html" class="btn btn-primary btn-sm">Enroll</a>
+                                        </div>
+                                    </div>
+                                `).join('')}
+                            </div>
+                        </div>
+                    `;
+                });
+            } else {
+                const levels = getAllEducationLevels();
+                
+                levels.forEach(level => {
+                    html += `
+                        <div style="margin-bottom: 4rem;">
+                            <div style="background: linear-gradient(135deg, var(--primary-color), var(--secondary-color)); color: white; padding: 2rem; border-radius: 8px; margin-bottom: 2rem;">
+                                <h2 style="color: white; margin: 0;">${level.name[lang]}</h2>
+                                <p style="margin: 0.5rem 0 0 0; opacity: 0.9;">${level.grades.length} grades available</p>
+                            </div>
+                            <div class="row">
+                                ${level.grades.map(grade => {
+                                    const subjects = getSubjectsByGrade(grade.id);
+                                    return `
+                                        <div class="card">
+                                            <h3>${grade.name[lang]}</h3>
+                                            <p style="color: var(--text-secondary); margin: 1rem 0;">
+                                                ${subjects.length} subjects available
+                                            </p>
+                                            <div style="display: flex; gap: 0.5rem; flex-wrap: wrap; margin: 1rem 0;">
+                                                ${subjects.slice(0, 5).map(s => `<span style="font-size: 1.5rem;">${s.icon}</span>`).join('')}
+                                            </div>
+                                            <button class="btn btn-outline btn-sm" onclick="viewGrade('${grade.id}')">View Subjects</button>
+                                        </div>
+                                    `;
+                                }).join('')}
+                            </div>
+                        </div>
+                    `;
+                });
+            }
+
+            container.innerHTML = html;
+        }
+
+        function viewGrade(gradeId) {
+            document.getElementById('gradeFilter').value = gradeId;
+            selectedGrade = gradeId;
+            
+            const grade = getGradeById(gradeId);
+            selectedLevel = grade.level;
+            document.getElementById('levelFilter').value = selectedLevel;
+            
+            filterByLevel();
+            document.getElementById('gradeFilter').value = gradeId;
+            selectedGrade = gradeId;
+            displayCourses();
+            
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+    </script>
+</body>
+</html>

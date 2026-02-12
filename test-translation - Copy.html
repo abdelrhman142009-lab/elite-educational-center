@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Translation Test - Elite Educational Center</title>
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        .test-section {
+            margin: 2rem 0;
+            padding: 2rem;
+            background: var(--card-bg);
+            border-radius: var(--radius-lg);
+            border: 2px solid var(--border-color);
+        }
+        .test-item {
+            padding: 1rem;
+            margin: 0.5rem 0;
+            background: var(--bg-color);
+            border-radius: var(--radius-md);
+            border-left: 4px solid var(--accent-color);
+        }
+        .test-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <header>
+        <div class="navbar">
+            <div style="display: flex; align-items: center; gap: 1rem;">
+                <img src="img/logo.png" alt="Elite Educational Center Logo" class="site-logo">
+                <div class="logo">Elite <span>Educational Center</span></div>
+            </div>
+            <nav>
+                <a href="index.html" data-translate="nav.home">Home</a>
+                <a href="subjects.html" data-translate="nav.subjects">Subjects</a>
+                <a href="contact.html" data-translate="nav.contact">Contact</a>
+            </nav>
+            <div class="navbar-controls">
+                <button id="languageToggle" class="language-toggle">ع</button>
+                <button id="themeToggleNav" class="theme-toggle-btn">
+                    <span id="themeIcon">🌙</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="content">
+        <div class="container">
+            <h1 style="text-align: center; margin-bottom: 2rem;">🧪 Translation System Test</h1>
+            <p style="text-align: center; margin-bottom: 3rem;" class="text-muted">
+                Click the language toggle button (ع / E) to switch between English and Arabic
+            </p>
+
+            <!-- Subjects Test -->
+            <div class="test-section">
+                <h2>📚 Subject Names (أسماء المواد)</h2>
+                <div class="test-grid">
+                    <div class="test-item">
+                        <strong data-translate="subject.math">Mathematics</strong>
+                    </div>
+                    <div class="test-item">
+                        <strong data-translate="subject.arabic">Arabic Language</strong>
+                    </div>
+                    <div class="test-item">
+                        <strong data-translate="subject.english">English Language</strong>
+                    </div>
+                    <div class="test-item">
+                        <strong data-translate="subject.science">Science</strong>
+                    </div>
+                    <div class="test-item">
+                        <strong data-translate="subject.physics">Physics</strong>
+                    </div>
+                    <div class="test-item">
+                        <strong data-translate="subject.chemistry">Chemistry</strong>
+                    </div>
+                    <div class="test-item">
+                        <strong data-translate="subject.biology">Biology</strong>
+                    </div>
+                    <div class="test-item">
+                        <strong data-translate="subject.history">History</strong>
+                    </div>
+                    <div class="test-item">
+                        <strong data-translate="subject.geography">Geography</strong>
+                    </div>
+                    <div class="test-item">
+                        <strong data-translate="subject.social">Social Studies</strong>
+                    </div>
+                    <div class="test-item">
+                        <strong data-translate="subject.computer">Computer Science</strong>
+                    </div>
+                    <div class="test-item">
+                        <strong data-translate="subject.french">French Language</strong>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Education Levels Test -->
+            <div class="test-section">
+                <h2>🎓 Education Levels (المراحل التعليمية)</h2>
+                <div class="test-grid">
+                    <div class="test-item">
+                        <strong data-translate="level.foundation">Foundation</strong>
+                    </div>
+                    <div class="test-item">
+                        <strong data-translate="level.primary">Primary School</strong>
+                    </div>
+                    <div class="test-item">
+                        <strong data-translate="level.preparatory">Preparatory School</strong>
+                    </div>
+                    <div class="test-item">
+                        <strong data-translate="level.secondary">Secondary School</strong>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Grades Test -->
+            <div class="test-section">
+                <h2>📊 Grades (الصفوف)</h2>
+                <div class="test-grid">
+                    <div class="test-item">
+                        <strong data-translate="grade.1">Grade 1</strong>
+                    </div>
+                    <div class="test-item">
+                        <strong data-translate="grade.2">Grade 2</strong>
+                    </div>
+                    <div class="test-item">
+                        <strong data-translate="grade.3">Grade 3</strong>
+                    </div>
+                    <div class="test-item">
+                        <strong data-translate="grade.7">Grade 7</strong>
+                    </div>
+                    <div class="test-item">
+                        <strong data-translate="grade.10">Grade 10</strong>
+                    </div>
+                    <div class="test-item">
+                        <strong data-translate="grade.12">Grade 12</strong>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Elements Test -->
+            <div class="test-section">
+                <h2>📝 Educational Elements (العناصر التعليمية)</h2>
+                <div class="test-grid">
+                    <div class="test-item">
+                        <strong data-translate="element.video">Video</strong>
+                    </div>
+                    <div class="test-item">
+                        <strong data-translate="element.exam">Exam</strong>
+                    </div>
+                    <div class="test-item">
+                        <strong data-translate="element.lesson">Lesson</strong>
+                    </div>
+                    <div class="test-item">
+                        <strong data-translate="element.chapter">Chapter</strong>
+                    </div>
+                    <div class="test-item">
+                        <strong data-translate="element.quiz">Quiz</strong>
+                    </div>
+                    <div class="test-item">
+                        <strong data-translate="element.assignment">Assignment</strong>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Status Test -->
+            <div class="test-section">
+                <h2>✅ Status (الحالات)</h2>
+                <div class="test-grid">
+                    <div class="test-item">
+                        <span class="badge badge-success" data-translate="status.active">Active</span>
+                    </div>
+                    <div class="test-item">
+                        <span class="badge badge-warning" data-translate="status.pending">Pending</span>
+                    </div>
+                    <div class="test-item">
+                        <span class="badge badge-success" data-translate="status.completed">Completed</span>
+                    </div>
+                    <div class="test-item">
+                        <span class="badge badge-info" data-translate="status.inProgress">In Progress</span>
+                    </div>
+                    <div class="test-item">
+                        <span class="badge badge-success" data-translate="status.passed">Passed</span>
+                    </div>
+                    <div class="test-item">
+                        <span class="badge badge-danger" data-translate="status.failed">Failed</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Actions Test -->
+            <div class="test-section">
+                <h2>🎬 Actions (الإجراءات)</h2>
+                <div class="test-grid">
+                    <div class="test-item">
+                        <button class="btn btn-primary btn-sm" data-translate="action.subscribe">Subscribe</button>
+                    </div>
+                    <div class="test-item">
+                        <button class="btn btn-secondary btn-sm" data-translate="action.watch">Watch</button>
+                    </div>
+                    <div class="test-item">
+                        <button class="btn btn-success btn-sm" data-translate="action.download">Download</button>
+                    </div>
+                    <div class="test-item">
+                        <button class="btn btn-primary btn-sm" data-translate="action.start">Start</button>
+                    </div>
+                    <div class="test-item">
+                        <button class="btn btn-warning btn-sm" data-translate="action.pause">Pause</button>
+                    </div>
+                    <div class="test-item">
+                        <button class="btn btn-success btn-sm" data-translate="action.finish">Finish</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Common Elements Test -->
+            <div class="test-section">
+                <h2>🔧 Common Elements (عناصر مشتركة)</h2>
+                <div class="test-grid">
+                    <div class="test-item">
+                        <button class="btn btn-primary btn-sm" data-translate="common.save">Save</button>
+                    </div>
+                    <div class="test-item">
+                        <button class="btn btn-secondary btn-sm" data-translate="common.cancel">Cancel</button>
+                    </div>
+                    <div class="test-item">
+                        <button class="btn btn-danger btn-sm" data-translate="common.delete">Delete</button>
+                    </div>
+                    <div class="test-item">
+                        <button class="btn btn-primary btn-sm" data-translate="common.edit">Edit</button>
+                    </div>
+                    <div class="test-item">
+                        <button class="btn btn-secondary btn-sm" data-translate="common.view">View</button>
+                    </div>
+                    <div class="test-item">
+                        <button class="btn btn-success btn-sm" data-translate="common.submit">Submit</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- RTL Test -->
+            <div class="test-section">
+                <h2>↔️ RTL Direction Test (اختبار الاتجاه)</h2>
+                <p>This paragraph should align to the right when Arabic is selected. All text should flow from right to left naturally.</p>
+                <p>هذه الفقرة يجب أن تكون على اليمين عند اختيار العربية. جميع النصوص يجب أن تتدفق من اليمين إلى اليسار بشكل طبيعي.</p>
+            </div>
+
+            <!-- Brand Name Test -->
+            <div class="test-section">
+                <h2>🏢 Brand Name Test (اختبار اسم السنتر)</h2>
+                <div class="logo" style="font-size: 2rem; text-align: center;">
+                    Elite <span>Educational Center</span>
+                </div>
+                <p style="text-align: center; margin-top: 1rem;" class="text-muted">
+                    ⚠️ Brand name should ALWAYS stay in English (LTR) even in Arabic mode
+                </p>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-links">
+                <a href="index.html" data-translate="nav.home">Home</a>
+                <a href="subjects.html" data-translate="nav.subjects">Subjects</a>
+                <a href="contact.html" data-translate="nav.contact">Contact</a>
+            </div>
+            <div class="footer-copyright">
+                <p data-translate="footer.copyright">&copy; 2024 Elite Educational Center. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/auth.js"></script>
+    <script src="js/main.js"></script>
+    <script src="js/education-structure.js"></script>
+    <script src="js/language.js"></script>
+    <script src="js/theme.js"></script>
+    <script>
+        window.addEventListener('DOMContentLoaded', function() {
+            const themeToggleNav = document.getElementById('themeToggleNav');
+            if (themeToggleNav) {
+                themeToggleNav.addEventListener('click', function() {
+                    const newTheme = ThemeManager.toggleTheme();
+                    updateThemeButton(newTheme);
+                });
+                updateThemeButton(ThemeManager.getTheme());
+            }
+        });
+        
+        function updateThemeButton(theme) {
+            const icon = document.getElementById('themeIcon');
+            if (icon) {
+                icon.textContent = theme === 'dark' ? '☀️' : '🌙';
+            }
+        }
+    </script>
+</body>
+</html>

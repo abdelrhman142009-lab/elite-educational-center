@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - Elite Educational Center</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <header>
+        <div class="navbar">
+            <div style="display: flex; align-items: center; gap: 1rem;">
+                <img src="img/logo.png" alt="Elite Educational Center Logo" class="site-logo">
+                <div class="logo">Elite <span>Educational Center</span></div>
+            </div>
+            <nav>
+                <a href="dashboard.html" data-translate="nav.dashboard">Dashboard</a>
+                <a href="subjects.html" data-translate="nav.subjects">Subjects</a>
+                <a href="student-live.html" data-translate="nav.liveClasses">Live Classes</a>
+                <a href="support-tickets.html" data-translate="nav.support">Support</a>
+                <a href="settings.html" data-translate="nav.settings">Settings</a>
+            </nav>
+            <div class="navbar-controls">
+                <button id="languageToggle" class="language-toggle">ع</button>
+                <button id="themeToggleNav" class="theme-toggle-btn">
+                    <span id="themeIcon">🌙</span>
+                </button>
+                <div class="user-menu">
+                    <span class="user-name" id="userName">User</span>
+                    <button class="btn-logout" onclick="auth.logout()" data-translate="nav.logout">Logout</button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Alert Container -->
+    <div id="alertContainer"></div>
+
+    <!-- Main Content -->
+    <main class="content">
+        <div class="container">
+            <!-- Dashboard Header -->
+            <div style="margin-bottom: 3rem;">
+                <h1 data-translate="dashboard.title">Dashboard</h1>
+                <p class="text-muted" data-translate="dashboard.welcomeBack">Welcome back! Here's your learning overview.</p>
+            </div>
+
+            <!-- Statistics Cards -->
+            <div id="statsContainer" class="dashboard-grid">
+                <!-- Stats will be rendered by role-manager.js -->
+            </div>
+
+            <!-- Student Dashboard -->
+            <section id="studentSection" style="display: none;">
+                <!-- Live Classes Section -->
+                <div style="margin-top: 3rem;">
+                    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 2rem;">
+                        <h2 data-translate="dashboard.upcomingLiveClasses">Upcoming Live Classes</h2>
+                        <a href="student-live.html" class="btn btn-primary btn-sm" data-translate="dashboard.viewAll">View All</a>
+                    </div>
+                    <div id="studentLiveClasses" class="dashboard-grid">
+                        <p class="text-muted" data-translate="common.loading">Loading...</p>
+                    </div>
+                </div>
+
+                <div style="margin-top: 3rem;">
+                    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 2rem;">
+                        <h2 data-translate="dashboard.mySubscriptions">My Subscriptions</h2>
+                        <a href="subjects.html" class="btn btn-primary btn-sm" id="subscribeBtn" data-translate="subjects.subscribe">Subscribe to Subjects</a>
+                    </div>
+
+                    <div id="subscribedSubjects" class="row">
+                        <p class="text-muted" data-translate="common.loading">Loading subscriptions...</p>
+                    </div>
+                </div>
+
+                <div style="margin-top: 3rem;">
+                    <h2 data-translate="dashboard.recentActivity">Recent Activity</h2>
+                    <div class="card">
+                        <div id="recentActivity">
+                            <p class="text-muted" data-translate="common.loading">Loading activity...</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Teacher Dashboard -->
+            <section id="teacherSection" style="display: none;">
+                <!-- Live Classes Section -->
+                <div style="margin-top: 3rem;">
+                    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 2rem;">
+                        <h2 data-translate="dashboard.upcomingLiveClasses">Upcoming Live Classes</h2>
+                        <a href="teacher-live.html" class="btn btn-primary btn-sm" data-translate="dashboard.viewAll">View All</a>
+                    </div>
+                    <div id="teacherLiveClasses" class="dashboard-grid">
+                        <p class="text-muted" data-translate="common.loading">Loading...</p>
+                    </div>
+                </div>
+
+                <div style="margin-top: 3rem;">
+                    <h2 data-translate="dashboard.myTeachingSubjects">My Teaching Subjects</h2>
+                    <div id="teachingSubjects" class="row">
+                        <p class="text-muted" data-translate="common.loading">Loading subjects...</p>
+                    </div>
+                </div>
+
+                <div style="margin-top: 3rem;">
+                    <h2 data-translate="dashboard.classSchedule">Class Schedule</h2>
+                    <div class="card">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th data-translate="dashboard.day">Day</th>
+                                    <th data-translate="dashboard.time">Time</th>
+                                    <th data-translate="dashboard.subject">Subject</th>
+                                    <th data-translate="dashboard.room">Room</th>
+                                </tr>
+                            </thead>
+                            <tbody id="classSchedule">
+                                <tr><td colspan="4" class="text-center" data-translate="common.loading">Loading schedule...</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Admin Dashboard -->
+            <section id="adminSection" style="display: none;">
+                <div style="margin-top: 3rem;">
+                    <h2 data-translate="teacherDash.userManagement">User Management</h2>
+                    <div class="card">
+                        <div id="allUsers">
+                            <p class="text-muted" data-translate="teacherDash.loadingUsers">Loading users...</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div style="margin-top: 3rem;">
+                    <h2 data-translate="teacherDash.subscriptionsOverview">Subscriptions Overview</h2>
+                    <div class="card">
+                        <div id="subscriptionsOverview">
+                            <p class="text-muted" data-translate="teacherDash.loadingOverview">Loading overview...</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-links">
+                <a href="about.html" data-translate="nav.about">About</a>
+                <a href="privacy-policy.html" data-translate="footer.privacyPolicy">Privacy</a>
+                <a href="support-tickets.html" data-translate="nav.support">Support</a>
+                <a href="contact.html" data-translate="nav.contact">Contact</a>
+            </div>
+            <div class="footer-copyright">
+                <p data-translate="footer.copyright">&copy; 2024 Elite Educational Center. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/auth.js"></script>
+    <script src="js/rbac.js"></script>
+    <script src="js/route-protection.js"></script>
+    <script src="js/main.js"></script>
+    <script src="js/education-structure.js"></script>
+    <script src="js/language.js"></script>
+    <script src="js/theme.js"></script>
+    <script src="js/role-manager.js"></script>
+    <script src="js/student.js"></script>
+    <script src="js/teacher.js"></script>
+    <script src="js/grade-subscription.js"></script>
+    <script src="js/mobile-notice.js"></script>
+    <script src="js/pending-banner.js"></script>
+    <script src="js/dashboard.js"></script>
+    <script>
+        window.addEventListener('DOMContentLoaded', function() {
+            const themeToggleNav = document.getElementById('themeToggleNav');
+            if (themeToggleNav) {
+                themeToggleNav.addEventListener('click', function() {
+                    const newTheme = ThemeManager.toggleTheme();
+                    updateThemeButton(newTheme);
+                });
+                updateThemeButton(ThemeManager.getTheme());
+            }
+            
+            // Load live classes for student
+            const user = auth.getCurrentUser();
+            if (user && user.role === 'student') {
+                loadStudentLiveClasses();
+            }
+            if (user && user.role === 'teacher') {
+                loadTeacherLiveClasses();
+            }
+        });
+        
+        function updateThemeButton(theme) {
+            const icon = document.getElementById('themeIcon');
+            const text = document.getElementById('themeText');
+            if (theme === 'dark') {
+                icon.textContent = '☀️';
+                text.textContent = 'Light';
+            } else {
+                icon.textContent = '🌙';
+                text.textContent = 'Dark';
+            }
+        }
+        
+        function loadStudentLiveClasses() {
+            if (typeof StudentSystem === 'undefined') return;
+            
+            StudentSystem.init();
+            const classes = StudentSystem.getAvailableLiveClasses();
+            const upcoming = classes.filter(c => c.status === 'upcoming' || c.status === 'live').slice(0, 3);
+            
+            const container = document.getElementById('studentLiveClasses');
+            if (!container) return;
+            
+            if (upcoming.length === 0) {
+                container.innerHTML = '<p class="text-muted" data-translate="dashboard.noUpcomingClasses">No upcoming classes</p>';
+                if (typeof LanguageManager !== 'undefined') {
+                    LanguageManager.updateTranslatableElements();
+                }
+                return;
+            }
+            
+            let html = '';
+            upcoming.forEach(cls => {
+                html += `
+                    <div class="card">
+                        <div class="card-body">
+                            ${cls.status === 'live' ? '<span class="badge badge-success">🔴 LIVE</span>' : ''}
+                            <h3>${cls.title}</h3>
+                            <p><strong>${cls.subject}</strong></p>
+                            <p>👨‍🏫 ${cls.teacherName}</p>
+                            <p>📅 ${new Date(cls.date).toLocaleDateString()}</p>
+                            <p>⏰ ${cls.time}</p>
+                            <a href="student-live.html" class="btn btn-primary btn-sm">
+                                <span data-translate="${cls.status === 'live' ? 'studentLive.joinNow' : 'dashboard.viewDetails'}">
+                                    ${cls.status === 'live' ? 'Join Now' : 'View Details'}
+                                </span>
+                            </a>
+                        </div>
+                    </div>
+                `;
+            });
+            
+            container.innerHTML = html;
+            if (typeof LanguageManager !== 'undefined') {
+                LanguageManager.updateTranslatableElements();
+            }
+        }
+        
+        function loadTeacherLiveClasses() {
+            if (typeof TeacherSystem === 'undefined') return;
+            
+            TeacherSystem.init();
+            const classes = TeacherSystem.getTeacherLiveClasses();
+            const upcoming = classes.filter(c => c.status === 'upcoming' || c.status === 'live').slice(0, 3);
+            
+            const container = document.getElementById('teacherLiveClasses');
+            if (!container) return;
+            
+            if (upcoming.length === 0) {
+                container.innerHTML = '<p class="text-muted" data-translate="dashboard.noUpcomingClasses">No upcoming classes</p>';
+                if (typeof LanguageManager !== 'undefined') {
+                    LanguageManager.updateTranslatableElements();
+                }
+                return;
+            }
+            
+            let html = '';
+            upcoming.forEach(cls => {
+                html += `
+                    <div class="card">
+                        <div class="card-body">
+                            ${cls.status === 'live' ? '<span class="badge badge-success">🔴 LIVE</span>' : ''}
+                            <h3>${cls.title}</h3>
+                            <p><strong>${cls.subject}</strong></p>
+                            <p>📅 ${new Date(cls.date).toLocaleDateString()}</p>
+                            <p>⏰ ${cls.time}</p>
+                            <p>👥 ${cls.attendees ? cls.attendees.length : 0} <span data-translate="teacherLive.attendees">attendees</span></p>
+                            <a href="teacher-live.html" class="btn btn-primary btn-sm">
+                                <span data-translate="dashboard.manage">Manage</span>
+                            </a>
+                        </div>
+                    </div>
+                `;
+            });
+            
+            container.innerHTML = html;
+            if (typeof LanguageManager !== 'undefined') {
+                LanguageManager.updateTranslatableElements();
+            }
+        }
+    </script>
+</body>
+</html>

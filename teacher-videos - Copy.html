@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title data-translate="teacherVideos.title">My Videos - Elite Educational Center</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <header>
+        <div class="navbar">
+            <div style="display: flex; align-items: center; gap: 1rem;">
+                <img src="img/logo.png" alt="Elite Educational Center Logo" class="site-logo">
+                <div class="logo">Elite <span>Educational Center</span></div>
+            </div>
+            <nav>
+                <a href="teacher-dashboard.html" data-translate="teacherDash.dashboard">Dashboard</a>
+                <a href="teacher-videos.html" data-translate="teacherDash.videos">Videos</a>
+                <a href="teacher-exams.html" data-translate="teacherDash.exams">Exams</a>
+                <a href="teacher-live.html" data-translate="teacherDash.liveClasses">Live Classes</a>
+                <a href="teacher-students.html" data-translate="teacherDash.students">Students</a>
+            </nav>
+            <div class="navbar-controls">
+                <button id="languageToggle" class="language-toggle">ع</button>
+                <button id="themeToggleNav" class="theme-toggle-btn">
+                    <span id="themeIcon">🌙</span>
+                </button>
+                <div class="user-menu">
+                    <span class="user-name" id="userName">Teacher</span>
+                    <button class="btn-logout" onclick="auth.logout()" data-translate="nav.logout">Logout</button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <div id="alertContainer"></div>
+
+    <main class="content">
+        <div class="container">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 2rem;">
+                <div>
+                    <h1 data-translate="teacherVideos.title">My Videos</h1>
+                    <p class="text-muted" data-translate="teacherVideos.subtitle">Manage your uploaded videos</p>
+                </div>
+                <button class="btn btn-primary" onclick="showUploadForm()" data-translate="teacherVideos.uploadNew">Upload New Video</button>
+            </div>
+
+            <div id="videosGrid" class="dashboard-grid"></div>
+        </div>
+    </main>
+
+    <!-- Upload Modal -->
+    <div id="uploadModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 data-translate="teacherVideos.uploadVideo">Upload Video</h2>
+                <span class="close" onclick="closeUploadForm()">&times;</span>
+            </div>
+            <div class="modal-body">
+                <form id="uploadForm">
+                    <div class="form-group">
+                        <label data-translate="teacherVideos.subject">Subject</label>
+                        <select id="videoSubject" required></select>
+                    </div>
+                    <div class="form-group">
+                        <label data-translate="teacherVideos.videoTitle">Title</label>
+                        <input type="text" id="videoTitle" required>
+                    </div>
+                    <div class="form-group">
+                        <label data-translate="teacherVideos.description">Description</label>
+                        <textarea id="videoDescription" rows="3"></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label data-translate="teacherVideos.videoUrl">Video URL</label>
+                        <input type="url" id="videoUrl" required>
+                    </div>
+                    <div class="form-group">
+                        <label data-translate="teacherVideos.duration">Duration (minutes)</label>
+                        <input type="number" id="videoDuration" required>
+                    </div>
+                    <button type="submit" class="btn btn-primary" data-translate="teacherVideos.upload">Upload</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <div class="footer-content">
+            <div class="footer-links">
+                <a href="privacy-policy.html" data-translate="footer.privacyPolicy">Privacy Policy</a>
+                <a href="terms.html" data-translate="footer.terms">Terms & Conditions</a>
+                <a href="contact.html" data-translate="nav.contact">Contact</a>
+            </div>
+            <div class="footer-copyright">
+                <p data-translate="footer.copyright">&copy; 2024 Elite Educational Center. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/auth.js"></script>
+    <script src="js/rbac.js"></script>
+    <script src="js/route-protection.js"></script>
+    <script src="js/main.js"></script>
+    <script src="js/education-structure.js"></script>
+    <script src="js/language.js"></script>
+    <script src="js/theme.js"></script>
+    <script src="js/mobile-notice.js"></script>
+    <script src="js/teacher.js"></script>
+    <script>
+        window.addEventListener('DOMContentLoaded', function() {
+            const themeToggleNav = document.getElementById('themeToggleNav');
+            if (themeToggleNav) {
+                themeToggleNav.addEventListener('click', function() {
+                    const newTheme = ThemeManager.toggleTheme();
+                    updateThemeButton(newTheme);
+                });
+                updateThemeButton(ThemeManager.getTheme());
+            }
+            
+            TeacherSystem.init();
+            loadVideos();
+            loadSubjectOptions();
+        });
+        
+        function updateThemeButton(theme) {
+            const icon = document.getElementById('themeIcon');
+            if (icon) {
+                icon.textContent = theme === 'dark' ? '☀️' : '🌙';
+            }
+        }
+
+        function loadVideos() {
+            const videos = TeacherSystem.getTeacherVideos();
+            const container = document.getElementById('videosGrid');
+            
+            if (videos.length === 0) {
+                container.innerHTML = '<p class="text-muted" data-translate="teacherVideos.noVideos">No videos uploaded yet</p>';
+                return;
+            }
+
+            let html = '';
+            videos.forEach(video => {
+                const subject = SUBJECTS.find(s => s.id === video.subjectId);
+                html += `
+                    <div class="card">
+                        <div class="card-body">
+                            <h3>${video.title}</h3>
+                            <p class="text-muted">${subject ? subject.name : 'Unknown'}</p>
+                            <p>${video.description || ''}</p>
+                            <p><strong>${video.duration} min</strong></p>
+                            <p>👁️ ${video.views} views</p>
+                            <button class="btn btn-danger btn-sm" onclick="deleteVideo(${video.id})">
+                                <span data-translate="common.delete">Delete</span>
+                            </button>
+                        </div>
+                    </div>
+                `;
+            });
+            
+            container.innerHTML = html;
+            if (typeof LanguageManager !== 'undefined') {
+                LanguageManager.updateTranslatableElements();
+            }
+        }
+
+        function loadSubjectOptions() {
+            const subjects = TeacherSystem.getTeacherSubjects();
+            const select = document.getElementById('videoSubject');
+            
+            select.innerHTML = subjects.map(s => 
+                `<option value="${s.id}">${s.name}</option>`
+            ).join('');
+        }
+
+        function showUploadForm() {
+            document.getElementById('uploadModal').style.display = 'block';
+        }
+
+        function closeUploadForm() {
+            document.getElementById('uploadModal').style.display = 'none';
+            document.getElementById('uploadForm').reset();
+        }
+
+        document.getElementById('uploadForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const videoData = {
+                subjectId: parseInt(document.getElementById('videoSubject').value),
+                title: document.getElementById('videoTitle').value,
+                description: document.getElementById('videoDescription').value,
+                url: document.getElementById('videoUrl').value,
+                duration: parseInt(document.getElementById('videoDuration').value)
+            };
+
+            const result = TeacherSystem.uploadVideo(videoData);
+            if (result.success) {
+                showAlert('Video uploaded successfully!', 'success');
+                closeUploadForm();
+                loadVideos();
+            }
+        });
+
+        function deleteVideo(videoId) {
+            showConfirm('Delete this video?', () => {
+                TeacherSystem.deleteVideo(videoId);
+                showAlert('Video deleted', 'success');
+                loadVideos();
+            });
+        }
+
+        protectPage(['teacher']);
+        updateHeaderUser();
+    </script>
+</body>
+</html>

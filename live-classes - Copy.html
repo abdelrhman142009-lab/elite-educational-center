@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title data-translate="liveClasses.title">Live Classes - Elite Educational Center</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <header>
+        <div class="navbar">
+            <div style="display: flex; align-items: center; gap: 1rem;">
+                <img src="img/logo.png" alt="Elite Educational Center Logo" class="site-logo">
+                <div class="logo">Elite <span>Educational Center</span></div>
+            </div>
+            <nav id="mainNav">
+                <a href="dashboard.html" data-translate="nav.dashboard">Dashboard</a>
+                <a href="subjects.html" data-translate="nav.subjects">Subjects</a>
+                <a href="live-classes.html" data-translate="nav.liveClasses">Live Classes</a>
+                <a href="support-tickets.html" data-translate="nav.support">Support</a>
+                <a href="settings.html" data-translate="nav.settings">Settings</a>
+            </nav>
+            <div class="navbar-controls">
+                <button id="languageToggle" class="language-toggle">ع</button>
+                <button id="themeToggleNav" class="theme-toggle-btn">
+                    <span id="themeIcon">🌙</span>
+                </button>
+                <div class="user-menu">
+                    <span class="user-name" id="userName">User</span>
+                    <button class="btn-logout" onclick="auth.logout()" data-translate="nav.logout">Logout</button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Alert Container -->
+    <div id="alertContainer"></div>
+
+    <!-- Main Content -->
+    <main class="content">
+        <div class="container">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 2rem;">
+                <div>
+                    <h1 data-translate="liveClasses.title">Live Classes</h1>
+                    <p class="text-muted" data-translate="liveClasses.subtitle">Join live sessions with your teachers</p>
+                </div>
+                <button id="scheduleClassBtn" class="btn btn-primary" style="display: none;" onclick="openScheduleModal()">
+                    <span data-translate="liveClasses.scheduleClass">📅 Schedule Class</span>
+                </button>
+            </div>
+
+            <!-- Filter Tabs -->
+            <div class="tabs-container">
+                <div class="tabs-nav">
+                    <button class="tab-btn active" onclick="filterClasses('all')" data-translate="liveClasses.all">All</button>
+                    <button class="tab-btn" onclick="filterClasses('upcoming')" data-translate="liveClasses.upcoming">Upcoming</button>
+                    <button class="tab-btn" onclick="filterClasses('live')" data-translate="liveClasses.live">🔴 Live Now</button>
+                    <button class="tab-btn" onclick="filterClasses('ended')" data-translate="liveClasses.ended">Ended</button>
+                </div>
+            </div>
+
+            <!-- Live Classes Grid -->
+            <div id="liveClassesGrid" class="row" style="margin-top: 2rem;">
+                <p class="text-muted" data-translate="common.loading">Loading classes...</p>
+            </div>
+        </div>
+    </main>
+
+    <!-- Schedule Class Modal (Teacher Only) -->
+    <div id="scheduleModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 data-translate="liveClasses.scheduleNewClass">Schedule New Class</h2>
+                <span class="close" onclick="closeScheduleModal()">&times;</span>
+            </div>
+            <div class="modal-body">
+                <form id="scheduleClassForm">
+                    <div class="form-group">
+                        <label for="classSubject"><span data-translate="liveClasses.subject">Subject</span> *</label>
+                        <select id="classSubject" required>
+                            <option value="" data-translate="liveClasses.selectSubject">Select Subject</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="classGrade"><span data-translate="liveClasses.grade">Grade</span> *</label>
+                        <select id="classGrade" required>
+                            <option value="" data-translate="liveClasses.selectGrade">Select Grade</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="classTitle"><span data-translate="liveClasses.classTitle">Class Title</span> *</label>
+                        <input type="text" id="classTitle" required data-translate-placeholder="liveClasses.titlePlaceholder" placeholder="e.g., Chapter 5: Algebra">
+                    </div>
+                    <div class="form-group">
+                        <label for="classDate"><span data-translate="liveClasses.date">Date</span> *</label>
+                        <input type="date" id="classDate" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="classTime"><span data-translate="liveClasses.time">Time</span> *</label>
+                        <input type="time" id="classTime" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="classDuration"><span data-translate="liveClasses.duration">Duration (minutes)</span> *</label>
+                        <select id="classDuration" required>
+                            <option value="30">30 min</option>
+                            <option value="45" selected>45 min</option>
+                            <option value="60">60 min</option>
+                            <option value="90">90 min</option>
+                            <option value="120">120 min</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="classDescription"><span data-translate="liveClasses.description">Description</span></label>
+                        <textarea id="classDescription" rows="3" data-translate-placeholder="liveClasses.descriptionPlaceholder" placeholder="What will be covered in this class?"></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label>
+                            <input type="checkbox" id="recordClass" checked>
+                            <span data-translate="liveClasses.recordSession">Record this session</span>
+                        </label>
+                    </div>
+                    <div class="modal-actions">
+                        <button type="button" class="btn btn-secondary" onclick="closeScheduleModal()" data-translate="common.cancel">Cancel</button>
+                        <button type="submit" class="btn btn-primary" data-translate="liveClasses.scheduleClass">Schedule Class</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Join Class Modal -->
+    <div id="joinModal" class="modal">
+        <div class="modal-content" style="max-width: 900px;">
+            <div class="modal-header">
+                <h2 id="joinModalTitle">Live Class</h2>
+                <span class="close" onclick="closeJoinModal()">&times;</span>
+            </div>
+            <div class="modal-body">
+                <div id="liveClassRoom">
+                    <div class="live-indicator" style="text-align: center; padding: 2rem; background: var(--card-bg); border-radius: 8px;">
+                        <div style="font-size: 3rem; margin-bottom: 1rem;">🎥</div>
+                        <h3 data-translate="liveClasses.liveStreamPlaceholder">Live Stream Area</h3>
+                        <p class="text-muted" data-translate="liveClasses.streamNote">Video streaming will be integrated here</p>
+                    </div>
+                    <div id="chatArea" style="margin-top: 2rem;">
+                        <h4 data-translate="liveClasses.chat">Chat</h4>
+                        <div id="chatMessages" style="height: 200px; overflow-y: auto; border: 1px solid var(--border-color); border-radius: 8px; padding: 1rem; margin: 1rem 0; background: var(--card-bg);">
+                            <!-- Chat messages will appear here -->
+                        </div>
+                        <div style="display: flex; gap: 0.5rem;">
+                            <input type="text" id="chatInput" data-translate-placeholder="liveClasses.typeMessage" placeholder="Type a message..." style="flex: 1;">
+                            <button class="btn btn-primary" onclick="sendChatMessage()" data-translate="liveClasses.send">Send</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-links">
+                <a href="about.html" data-translate="nav.about">About</a>
+                <a href="privacy-policy.html" data-translate="footer.privacyPolicy">Privacy</a>
+                <a href="support-tickets.html" data-translate="nav.support">Support</a>
+                <a href="contact.html" data-translate="nav.contact">Contact</a>
+            </div>
+            <div class="footer-copyright">
+                <p data-translate="footer.copyright">&copy; 2024 Elite Educational Center. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/auth.js"></script>
+    <script src="js/route-protection.js"></script>
+    <script src="js/main.js"></script>
+    <script src="js/education-structure.js"></script>
+    <script src="js/language.js"></script>
+    <script src="js/theme.js"></script>
+    <script src="js/mobile-notice.js"></script>
+    <script src="js/live-classes.js"></script>
+    <script>
+        window.addEventListener('DOMContentLoaded', function() {
+            const themeToggleNav = document.getElementById('themeToggleNav');
+            if (themeToggleNav) {
+                themeToggleNav.addEventListener('click', function() {
+                    const newTheme = ThemeManager.toggleTheme();
+                    updateThemeButton(newTheme);
+                });
+                updateThemeButton(ThemeManager.getTheme());
+            }
+        });
+        
+        function updateThemeButton(theme) {
+            const icon = document.getElementById('themeIcon');
+            if (icon) {
+                icon.textContent = theme === 'dark' ? '☀️' : '🌙';
+            }
+        }
+    </script>
+</body>
+</html>

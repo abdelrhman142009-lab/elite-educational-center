@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title data-translate="adminLive.title">Live Classes Management - Elite Educational Center</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <header>
+        <div class="navbar">
+            <div style="display: flex; align-items: center; gap: 1rem;">
+                <img src="img/logo.png" alt="Elite Educational Center Logo" class="site-logo">
+                <div class="logo">Elite <span>Educational Center</span></div>
+            </div>
+            <nav>
+                <a href="admin-dashboard.html" data-translate="adminDash.dashboard">Dashboard</a>
+                <a href="admin-users.html" data-translate="adminDash.users">Users</a>
+                <a href="admin-subjects.html" data-translate="adminDash.subjects">Subjects</a>
+                <a href="admin-live.html" data-translate="adminDash.liveClasses">Live Classes</a>
+                <a href="admin-support.html" data-translate="adminDash.support">Support</a>
+            </nav>
+            <div class="navbar-controls">
+                <button id="languageToggle" class="language-toggle">ع</button>
+                <button id="themeToggleNav" class="theme-toggle-btn">
+                    <span id="themeIcon">🌙</span>
+                </button>
+                <div class="user-menu">
+                    <span class="user-name" id="userName">Admin</span>
+                    <button class="btn-logout" onclick="auth.logout()" data-translate="nav.logout">Logout</button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <div id="alertContainer"></div>
+
+    <main class="content">
+        <div class="container">
+            <h1 data-translate="adminLive.title">Live Classes Management</h1>
+            <p class="text-muted" style="margin-bottom: 2rem;" data-translate="adminLive.subtitle">Manage all live classes across the platform</p>
+
+            <div class="tabs-container">
+                <div class="tabs-nav">
+                    <button class="tab-btn active" onclick="switchLiveTab('all')" data-translate="adminLive.all">All Classes</button>
+                    <button class="tab-btn" onclick="switchLiveTab('upcoming')" data-translate="adminLive.upcoming">Upcoming</button>
+                    <button class="tab-btn" onclick="switchLiveTab('live')" data-translate="adminLive.liveNow">Live Now</button>
+                    <button class="tab-btn" onclick="switchLiveTab('ended')" data-translate="adminLive.ended">Ended</button>
+                </div>
+
+                <div id="liveClassesContent" style="margin-top: 2rem;">
+                    <!-- Content will be loaded here -->
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <div class="footer-content">
+            <div class="footer-links">
+                <a href="privacy-policy.html" data-translate="footer.privacyPolicy">Privacy Policy</a>
+                <a href="terms.html" data-translate="footer.terms">Terms & Conditions</a>
+                <a href="contact.html" data-translate="nav.contact">Contact</a>
+            </div>
+            <div class="footer-copyright">
+                <p data-translate="footer.copyright">&copy; 2024 Elite Educational Center. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/auth.js"></script>
+    <script src="js/rbac.js"></script>
+    <script src="js/route-protection.js"></script>
+    <script src="js/main.js"></script>
+    <script src="js/education-structure.js"></script>
+    <script src="js/language.js"></script>
+    <script src="js/theme.js"></script>
+    <script src="js/mobile-notice.js"></script>
+    <script src="js/live-classes.js"></script>
+    <script src="js/admin.js"></script>
+    <script>
+        window.addEventListener('DOMContentLoaded', function() {
+            const themeToggleNav = document.getElementById('themeToggleNav');
+            if (themeToggleNav) {
+                themeToggleNav.addEventListener('click', function() {
+                    const newTheme = ThemeManager.toggleTheme();
+                    updateThemeButton(newTheme);
+                });
+                updateThemeButton(ThemeManager.getTheme());
+            }
+            loadAdminLiveClasses('all');
+        });
+        
+        function updateThemeButton(theme) {
+            const icon = document.getElementById('themeIcon');
+            if (icon) {
+                icon.textContent = theme === 'dark' ? '☀️' : '🌙';
+            }
+        }
+
+        function switchLiveTab(filter) {
+            document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active'));
+            event.target.classList.add('active');
+            loadAdminLiveClasses(filter);
+        }
+
+        function loadAdminLiveClasses(filter) {
+            const classes = JSON.parse(localStorage.getItem('liveClasses')) || [];
+            let filtered = classes;
+            
+            if (filter !== 'all') {
+                filtered = classes.filter(c => c.status === filter);
+            }
+
+            const container = document.getElementById('liveClassesContent');
+            if (filtered.length === 0) {
+                container.innerHTML = '<p class="text-muted" data-translate="adminLive.noClasses">No classes found</p>';
+                return;
+            }
+
+            let html = '<div class="dashboard-grid">';
+            filtered.forEach(cls => {
+                const statusColors = {
+                    'upcoming': 'info',
+                    'live': 'success',
+                    'ended': 'secondary'
+                };
+                html += `
+                    <div class="card">
+                        <div class="card-body">
+                            <span class="badge badge-${statusColors[cls.status]}">${cls.status}</span>
+                            <h3>${cls.title}</h3>
+                            <p><strong>${cls.subject}</strong> - ${cls.grade}</p>
+                            <p>👨‍🏫 ${cls.teacherName}</p>
+                            <p>📅 ${new Date(cls.date).toLocaleDateString()}</p>
+                            <p>⏰ ${cls.time}</p>
+                            <button class="btn btn-danger btn-sm" onclick="cancelClass(${cls.id})">
+                                <span data-translate="adminLive.cancel">Cancel</span>
+                            </button>
+                        </div>
+                    </div>
+                `;
+            });
+            html += '</div>';
+            container.innerHTML = html;
+            
+            if (typeof LanguageManager !== 'undefined') {
+                LanguageManager.updateTranslatableElements();
+            }
+        }
+
+        function cancelClass(classId) {
+            showConfirm('Cancel this class?', () => {
+                let classes = JSON.parse(localStorage.getItem('liveClasses')) || [];
+                classes = classes.filter(c => c.id !== classId);
+                localStorage.setItem('liveClasses', JSON.stringify(classes));
+                showAlert('Class cancelled', 'success');
+                loadAdminLiveClasses('all');
+            });
+        }
+
+        protectPage(['admin', 'super_admin']);
+        updateHeaderUser();
+    </script>
+</body>
+</html>
